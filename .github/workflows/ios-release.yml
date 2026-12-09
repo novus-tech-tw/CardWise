@@ -69,12 +69,30 @@ jobs:
           ruby-version: '3.3'
           bundler-cache: true
 
+      - name: Install sentry-cli for dSYM upload
+        # Optional and best-effort: the Fastfile skips the upload when
+        # sentry-cli is missing, so a failure here never blocks a release.
+        continue-on-error: true
+        run: |
+          if sentry-cli --version 2>/dev/null | grep -q '^sentry-cli 3\.'; then exit 0; fi
+          if command -v npm >/dev/null 2>&1; then
+            npm install --no-audit --no-fund --prefix "$RUNNER_TEMP/sentry-cli" @sentry/cli@3.8.4
+            echo "$RUNNER_TEMP/sentry-cli/node_modules/.bin" >> "$GITHUB_PATH"
+          else
+            # Pinned to v3: v4 renamed the binary and changed its commands.
+            echo "No npm on this runner; dSYM upload will be skipped"
+          fi
+
       - name: Build & upload to TestFlight
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
           ASC_KEY_P8_BASE64: ${{ secrets.ASC_KEY_P8_BASE64 }}
           DIST_CERT_PASSWORD: ${{ secrets.DIST_CERT_PASSWORD }}
+          # Optional: dSYM upload for Sentry crash symbolication (see Fastfile).
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+          SENTRY_ORG: ${{ vars.SENTRY_ORG }}
+          SENTRY_PROJECT: ${{ vars.SENTRY_PROJECT }}
         run: bundle exec fastlane beta
 
       - name: Clean up signing assets

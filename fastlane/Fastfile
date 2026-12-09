@@ -94,6 +94,20 @@ platform :ios do
       }
     )
 
+    # Crash symbolication: send this build's dSYMs to Sentry when the secret is
+    # set and the runner has sentry-cli. Never fails or blocks a release.
+    dsym = lane_context[SharedValues::DSYM_OUTPUT_PATH]
+    if ENV["SENTRY_AUTH_TOKEN"].to_s.empty? || dsym.nil? || !File.exist?(dsym) ||
+       !system("command -v sentry-cli >/dev/null 2>&1")
+      UI.important("Sentry dSYM upload skipped (no token, dSYM or sentry-cli on this runner)")
+    else
+      begin
+        sh("sentry-cli", "debug-files", "upload", dsym, log: false)
+      rescue => e
+        UI.important("Sentry dSYM upload failed; symbolicate this build later: #{e.message}")
+      end
+    end
+
     # Upload by invoking altool directly instead of via upload_to_testflight. fastlane's
     # wrapper hands altool the API key in a way that makes Xcode 26's altool fail JWT
     # generation ("Failed to generate JWT token … 259"), even though the key itself is
