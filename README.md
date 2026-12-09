@@ -8,7 +8,7 @@
   <a href="https://swift.org/"><img src="https://img.shields.io/badge/Swift-5.9-orange.svg" alt="Swift"></a>
   <a href="https://developer.apple.com/ios/"><img src="https://img.shields.io/badge/Platform-iOS%2017+-blue.svg" alt="Platform"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License"></a>
-  <a href="https://github.com/tmj-studio/CardWise/stargazers"><img src="https://img.shields.io/github/stars/tmj-studio/CardWise?style=social" alt="Stars"></a>
+  <a href="https://github.com/novus-tech-tw/CardWise/stargazers"><img src="https://img.shields.io/github/stars/novus-tech-tw/CardWise?style=social" alt="Stars"></a>
 </p>
 
 <p>
@@ -67,7 +67,7 @@ An iOS app that recommends the best credit card for every purchase. Supports 60+
 ## Quick Start
 
 ```bash
-git clone https://github.com/tmj-studio/CardWise.git
+git clone https://github.com/novus-tech-tw/CardWise.git
 cd CardWise
 open CardWise.xcodeproj
 # Press Cmd + R to build and run
@@ -103,9 +103,9 @@ SwiftUI · MVVM · SwiftData · CloudKit · WidgetKit · Vision (OCR)
 
 ## Support
 
-- [Report Bug](https://github.com/tmj-studio/CardWise/issues)
-- [Request Feature](https://github.com/tmj-studio/CardWise/issues)
-- [Discussions](https://github.com/tmj-studio/CardWise/discussions)
+- [Report Bug](https://github.com/novus-tech-tw/CardWise/issues)
+- [Request Feature](https://github.com/novus-tech-tw/CardWise/issues)
+- [Discussions](https://github.com/novus-tech-tw/CardWise/discussions)
 
 ---
 
@@ -113,8 +113,8 @@ SwiftUI · MVVM · SwiftData · CloudKit · WidgetKit · Vision (OCR)
 
 **If this project helps you, please give it a star!**
 
-<a href="https://github.com/tmj-studio/CardWise/stargazers">
-  <img src="https://img.shields.io/github/stars/tmj-studio/CardWise?style=for-the-badge&logo=github" alt="GitHub Stars">
+<a href="https://github.com/novus-tech-tw/CardWise/stargazers">
+  <img src="https://img.shields.io/github/stars/novus-tech-tw/CardWise?style=for-the-badge&logo=github" alt="GitHub Stars">
 </a>
 
 </div>
