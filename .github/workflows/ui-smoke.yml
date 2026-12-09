@@ -48,7 +48,8 @@ jobs:
           device=$(xcrun simctl create 'CardWise Widget Acceptance' com.apple.CoreSimulator.SimDeviceType.iPhone-17 "$runtime")
           echo "id=$device" >> "$GITHUB_OUTPUT"
           xcrun simctl boot "$device"
-          open -a Simulator --args -CurrentDeviceUDID "$device"
+          # Xcode 27 ships no standalone Simulator.app; the booted device runs headless.
+          open -a Simulator --args -CurrentDeviceUDID "$device" 2>/dev/null || echo "Simulator.app unavailable; running headless"
           xcrun simctl bootstatus "$device" -b
       - name: Run widget acceptance test
         run: |
