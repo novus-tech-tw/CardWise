@@ -8,6 +8,7 @@ struct SettingsView: View {
     @AppStorage("rotatingReminders") private var rotatingReminders = true
     @AppStorage("spendingCapAlerts") private var spendingCapAlerts = true
     @AppStorage("benefitReminders") private var benefitReminders = false
+    @AppStorage(ProductAnalytics.enabledKey) private var usageAnalytics = true
     @Environment(\.openURL) private var openURL
     @State private var notificationStatus: UNAuthorizationStatus = .notDetermined
     @State private var showingPrivacyPolicy = false
@@ -154,6 +155,24 @@ struct SettingsView: View {
                     }
                 } header: {
                     Text("Data Management")
+                        .font(.app(.caption))
+                        .foregroundStyle(Theme.textSecondary)
+                }
+
+                // MARK: Privacy
+                Section {
+                    Toggle("Usage analytics and crash reports", isOn: $usageAnalytics)
+                        .foregroundStyle(Theme.textPrimary)
+                        .accessibilityIdentifier("settings.usageAnalytics")
+                        .onChange(of: usageAnalytics) { _, enabled in
+                            ProductAnalytics.preferenceChanged(enabled: enabled)
+                            CrashReporting.preferenceChanged(enabled: enabled)
+                        }
+                    Text("Sends anonymous app events, such as opening the app or adding a card, and crash reports. Never your cards, spending, merchants, receipts or location. Not linked to you and not used for ads.")
+                        .font(.caption)
+                        .foregroundStyle(Theme.textSecondary)
+                } header: {
+                    Text("Privacy")
                         .font(.app(.caption))
                         .foregroundStyle(Theme.textSecondary)
                 }

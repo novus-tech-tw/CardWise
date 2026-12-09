@@ -8,6 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- Anonymous product analytics (PostHog capture API, no SDK) and crash reports (Sentry),
+  both off in Debug builds and switchable in Settings → Privacy → Usage analytics and
+  crash reports; privacy policy and `PrivacyInfo.xcprivacy` updated to declare them
 - CloudKit sync enabled: user data now syncs across the user's own devices via the
   iCloud private database (local-only fallback when iCloud is unavailable)
 

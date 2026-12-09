@@ -72,6 +72,7 @@ struct CardWiseApp: App {
     @State private var whatsNewNotes: [ReleaseNote] = []
 
     init() {
+        CrashReporting.startIfAllowed()
         AppAppearance.apply()
         CardWiseShortcuts.updateAppShortcutParameters()
         let store = CloudStore(context: AppContainer.shared.mainContext)
@@ -82,6 +83,15 @@ struct CardWiseApp: App {
 
     var body: some Scene {
         WindowGroup {
+            rootView
+                .onChange(of: scenePhase) { _, phase in
+                    if phase == .active { ProductAnalytics.capture(.appOpened) }
+                }
+        }
+    }
+
+    private var rootView: some View {
+        Group {
             if hasCompletedOnboarding {
                 MainTabView()
                     .environmentObject(cardViewModel)
