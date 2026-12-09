@@ -17,13 +17,13 @@ concurrency:
 jobs:
   build-and-test:
     name: build-and-test
-    runs-on: macos-15
+    runs-on: xcode-27
     steps:
       - uses: actions/checkout@v7
 
-      - name: Select latest Xcode (26+)
+      - name: Select latest Xcode (27+)
         run: |
-          latest=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+          latest=$(ls -d /Applications/Xcode_27*.app 2>/dev/null | sort -V | tail -1)
           [ -z "$latest" ] && latest=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
           echo "Selecting $latest"
           sudo xcode-select -s "$latest"
@@ -37,12 +37,12 @@ jobs:
 
       - name: Build & test (simulator, no signing)
         run: |
-          sim=$(xcrun simctl list devices available | grep -oE 'iPhone 16[^(]*' | head -1 | xargs)
-          echo "Using simulator: ${sim:-iPhone 16}"
+          sim=$(xcrun simctl list devices available | grep -oE 'iPhone 17[^(]*' | head -1 | xargs)
+          echo "Using simulator: ${sim:-iPhone 17}"
           xcodebuild test \
             -project CardWise.xcodeproj \
             -scheme CardWise \
-            -destination "platform=iOS Simulator,name=${sim:-iPhone 16}" \
+            -destination "platform=iOS Simulator,name=${sim:-iPhone 17}" \
             CODE_SIGNING_ALLOWED=NO
 
   python-tests:

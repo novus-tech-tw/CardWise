@@ -46,7 +46,7 @@ Run tests from the command line:
 
 ```bash
 xcodebuild test -project CardWise.xcodeproj -scheme CardWise \
-  -destination 'platform=iOS Simulator,name=iPhone 16' CODE_SIGNING_ALLOWED=NO
+  -destination 'platform=iOS Simulator,name=iPhone 17' CODE_SIGNING_ALLOWED=NO
 ```
 
 Edit build settings, bundle ids, entitlements and the marketing version in `project.yml`,

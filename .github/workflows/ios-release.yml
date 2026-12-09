@@ -32,22 +32,19 @@ concurrency:
 
 jobs:
   testflight:
-    # macos-26 (not macos-15) because we need Xcode 26.4+: the altool bundled with
-    # Xcode 26.3 — the newest on macos-15 — is broken and cannot generate the App
-    # Store Connect auth JWT (fails with "Failed to generate JWT token … 259"). It's
-    # fixed in 26.4/26.5, which only the macos-26 image carries. The Xcode-select
-    # step below then picks 26.5 (the newest 26.x present).
-    runs-on: macos-26
+    # xcode-27 image: from April 2027 App Store Connect only accepts builds made with
+    # the iOS 27 SDK (Xcode 27+); builds 1.0.6 (25) and earlier drew ITMS-90725 for
+    # using the iOS 26.5 SDK. The image's altool also has the JWT fix that forced the
+    # earlier move off macos-15 (Xcode 26.3's altool failed with "… 259").
+    runs-on: xcode-27
     steps:
       - uses: actions/checkout@v7
 
-      - name: Select latest Xcode (26+)
-        # Apple now rejects uploads built with anything older than the iOS 26 SDK
-        # ("must be built with the iOS 26 SDK or later, included in Xcode 26"), so
-        # pick the newest Xcode 26.x on the runner (falling back to the newest
+      - name: Select latest Xcode (27+)
+        # Pick the newest Xcode 27.x on the runner (falling back to the newest
         # installed Xcode if the naming ever changes).
         run: |
-          latest=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+          latest=$(ls -d /Applications/Xcode_27*.app 2>/dev/null | sort -V | tail -1)
           [ -z "$latest" ] && latest=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
           echo "Selecting $latest"
           sudo xcode-select -s "$latest"
