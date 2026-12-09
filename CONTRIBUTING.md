@@ -48,7 +48,7 @@ Please report unacceptable behavior by opening an issue with the `conduct` label
    ```
 3. Add the upstream repository:
    ```bash
-   git remote add upstream https://github.com/tmj-studio/CardWise.git
+   git remote add upstream https://github.com/novus-tech-tw/CardWise.git
    ```
 
 ---

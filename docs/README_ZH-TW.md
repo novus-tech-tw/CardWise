@@ -75,7 +75,7 @@ CardWise 是一款 iOS App,幫你在每次消費時選出最划算的信用卡,�
 
 ```bash
 # 複製儲存庫
-git clone https://github.com/tmj-studio/CardWise.git
+git clone https://github.com/novus-tech-tw/CardWise.git
 
 # 用 Xcode 開啟
 cd CardWise
@@ -200,8 +200,8 @@ xcodebuild test -project CardWise.xcodeproj -scheme CardWise \
 
 ## 支援
 
-- [回報 Bug](https://github.com/tmj-studio/CardWise/issues)
-- [功能建議](https://github.com/tmj-studio/CardWise/issues)
+- [回報 Bug](https://github.com/novus-tech-tw/CardWise/issues)
+- [功能建議](https://github.com/novus-tech-tw/CardWise/issues)
 - 覺得實用的話,請給個星星!
 
 ---

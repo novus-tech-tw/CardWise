@@ -8,7 +8,7 @@ final class RemoteCatalogService {
     private static let logger = Logger(subsystem: "com.cardwise.app", category: "RemoteCatalog")
 
     static let remoteURL = URL(string:
-        "https://raw.githubusercontent.com/tmj-studio/CardWise/main/CardWise/Resources/cards.json")!
+        "https://raw.githubusercontent.com/novus-tech-tw/CardWise/main/CardWise/Resources/cards.json")!
 
     /// Cached remote catalog location (Application Support).
     static var defaultCacheURL: URL {

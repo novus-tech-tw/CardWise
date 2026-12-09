@@ -12,7 +12,7 @@ Please **do not** open a public GitHub issue for security problems.
 
 Instead, report privately via one of:
 
-- GitHub's [private vulnerability reporting](https://github.com/tmj-studio/CardWise/security/advisories/new)
+- GitHub's [private vulnerability reporting](https://github.com/novus-tech-tw/CardWise/security/advisories/new)
 - Email: richie.liu+cardwise@novustech.tw
 
 Include steps to reproduce, the affected version, and any relevant logs. We aim

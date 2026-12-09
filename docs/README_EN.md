@@ -90,7 +90,7 @@ Wallet pins, manual offers and fee totals use the existing private iCloud wallet
 
 ```bash
 # Clone the repository
-git clone https://github.com/tmj-studio/CardWise.git
+git clone https://github.com/novus-tech-tw/CardWise.git
 
 # Open in Xcode
 cd CardWise
@@ -215,8 +215,8 @@ This project is licensed under the [MIT License](../LICENSE).
 
 ## Support
 
-- [Report Bug](https://github.com/tmj-studio/CardWise/issues)
-- [Request Feature](https://github.com/tmj-studio/CardWise/issues)
+- [Report Bug](https://github.com/novus-tech-tw/CardWise/issues)
+- [Request Feature](https://github.com/novus-tech-tw/CardWise/issues)
 - Star this repo if you find it useful!
 
 ---
