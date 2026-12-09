@@ -1,0 +1,5 @@
+# Direct dependencies of the ASC scripts that run in secret-holding jobs.
+# Regenerate the lock (see docs/RELEASE.md), from this directory:
+#   uv pip compile --universal --python-version 3.12 --generate-hashes \
+#     requirements-asc.in -o requirements-asc.txt
+cryptography

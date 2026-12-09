@@ -1,0 +1,38 @@
+name: ASC status
+
+# Read-only App Store Connect probe: lists recent App Store versions, recent builds
+# (with processing state) and review submissions, using the CI API key that only
+# lives in repo secrets. Run it instead of trusting memory or a web screenshot.
+# Strictly GET requests. Nothing here submits, releases, or edits anything.
+# Ported from the Orbit app (novus-tech-tw/orbit).
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  status:
+    # GitHub-hosted only: this job reads the App Store Connect key.
+    runs-on: ubuntu-24.04
+    if: github.ref == 'refs/heads/main'
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: Scripts/asc
+          persist-credentials: false
+
+      - name: Install ASC helper dependencies (hash-locked)
+        run: |
+          python3 -m venv "$RUNNER_TEMP/asc-venv"
+          "$RUNNER_TEMP/asc-venv/bin/pip" install --quiet --require-hashes --no-deps -r Scripts/asc/requirements-asc.txt
+
+      - name: Query App Store Connect
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8_BASE64 }}
+          APP_ID: "6776198130"
+        run: '"$RUNNER_TEMP/asc-venv/bin/python" Scripts/asc/asc_status.py'
