@@ -184,7 +184,7 @@ struct SettingsView: View {
                         settingsRow(icon: "doc.text", label: "Terms of Service")
                     }
 
-                    Link(destination: URL(string: "mailto:contact@tailormyjob.com")!) {
+                    Link(destination: URL(string: "mailto:richie.liu+cardwise@novustech.tw")!) {
                         HStack {
                             settingsRow(icon: "envelope", label: "Contact Support")
                             Spacer()

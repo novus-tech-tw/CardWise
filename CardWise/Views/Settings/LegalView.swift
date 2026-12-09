@@ -100,7 +100,7 @@ struct PrivacyPolicyView: View {
                             """
                             If you have questions about this Privacy Policy, please contact us at:
 
-                            Email: contact@tailormyjob.com
+                            Email: richie.liu+cardwise@novustech.tw
                             """
                         }
                     }
@@ -229,7 +229,7 @@ struct TermsOfServiceView: View {
                             """
                             For questions about these Terms of Service, contact us at:
 
-                            Email: contact@tailormyjob.com
+                            Email: richie.liu+cardwise@novustech.tw
                             """
                         }
                     }
