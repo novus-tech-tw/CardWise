@@ -84,6 +84,8 @@ class CardViewModel: ObservableObject {
         let newUserCard = UserCard(card: card, nickname: nickname, creditLimit: creditLimit)
         userCards.append(newUserCard)
         saveUserCards()
+        // Only the fact that a card was added; never which card.
+        ProductAnalytics.capture(.cardAdded)
     }
 
     func removeCard(_ userCard: UserCard) {

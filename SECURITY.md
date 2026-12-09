@@ -24,3 +24,5 @@ investigate and ship a fix.
 CardWise is fully on-device: it has no backend servers, requires no account, and
 stores no credit card numbers, CVVs, or other sensitive financial data. User data
 lives on-device and syncs only through the user's own private iCloud (CloudKit).
+The app also sends anonymous usage analytics (PostHog) and crash reports (Sentry)
+that carry no wallet data and can be turned off in Settings.

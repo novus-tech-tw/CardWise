@@ -116,6 +116,15 @@ receipt scanning with OCR, spending analytics, spending cap alerts.
 
 ### Privacy Policy URL
 https://gist.github.com/Rich627/2ade679cc0b0393f21e6a4eb23ff6a59
+(Source: `docs/legal/privacy-policy.md`. Republish the gist from that file when the
+first build that sends analytics and crash reports ships.)
+
+### App Privacy (App Store Connect)
+Data is no longer "Not Collected". Declare the following, all **not linked** to the
+user and **not used for tracking**, matching `CardWise/PrivacyInfo.xcprivacy`:
+- Usage Data → Product Interaction: Analytics
+- Diagnostics → Crash Data: App Functionality
+- Diagnostics → Other Diagnostic Data: Analytics, App Functionality
 
 ### Terms of Service URL
 https://gist.github.com/Rich627/426c485b4330005448d6a346f7e11f94
@@ -148,10 +157,13 @@ CardWise is a personal finance tool that helps users optimize their credit card 
 4. Uses Apple's Vision framework for receipt OCR (on-device processing)
 5. Requires NO account or sign-in. All user data is stored locally on-device and
    synced privately via the user's own iCloud (CloudKit private database).
-   No CardWise backend servers, no analytics, no tracking. The app's only other
-   network activity is read-only: refreshing the bundled card-reward database from
-   the project's GitHub repository and checking itunes.apple.com for a newer app
-   version. No user data is ever transmitted to the developer.
+   No CardWise backend servers and no tracking. The app sends anonymous usage
+   analytics (PostHog) and crash reports (Sentry) that carry no wallet data and no
+   persistent identifier, and that the user can turn off in Settings → Privacy →
+   Usage analytics and crash reports. The app's only other network activity is
+   read-only: refreshing the bundled card-reward database from the project's GitHub
+   repository and checking itunes.apple.com for a newer app version. No wallet or
+   spending data is ever transmitted to the developer.
 
 Test Account: Not applicable — the app requires no login.
 

@@ -37,7 +37,7 @@ An iOS app that helps you choose the best credit card for every purchase, so you
 | **Favorites & Pins** | Save frequent merchants/categories on this device; pin cards in your synced wallet |
 | **Manual Merchant Offers** | Record offer conditions, activation confirmation and savings received |
 | **Annual Card Value** | Separate recorded rewards and credit usage from potential catalog value; enter actual fees to calculate net value |
-| **Privacy First** | Data lives on-device and syncs via your own iCloud — no accounts, no CardWise servers (only read-only card-data and app-update checks) |
+| **Privacy First** | Data lives on-device and syncs via your own iCloud — no accounts, no CardWise servers (only read-only card-data and app-update checks, plus anonymous usage analytics and crash reports you can turn off) |
 
 ### Using Rewards Tools
 

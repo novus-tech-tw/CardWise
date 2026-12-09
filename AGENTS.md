@@ -19,7 +19,8 @@ refresh from GitHub raw (`RemoteCatalogService`) and an App Store version check 
 `itunes.apple.com` (`AppUpdateChecker`). The opt-in Nearby screen additionally asks Apple Maps
 (`MKLocalPointsOfInterestRequest`) for places around a one-shot, when-in-use location; the
 location is never stored or sent anywhere else. Live Activities are started locally with no
-push token. The credit-card reward database ships bundled with
+push token. Release builds also send anonymous usage analytics (PostHog) and crash reports
+(Sentry); see "Analytics and crash reports" below. The credit-card reward database ships bundled with
 the app (`CardWise/Resources/cards.json`) and is refreshed weekly by the `Scripts/` pipeline.
 
 ## Tech Stack
@@ -30,7 +31,8 @@ the app (`CardWise/Resources/cards.json`) and is refreshed weekly by the `Script
 - **Persistence**: SwiftData + CloudKit (private database) via `CloudStore`, local fallback
 - **Project generation**: XcodeGen (`project.yml` is the source of truth)
 - **Language**: Swift 5.9
-- **Dependencies**: none (no SPM packages; no Firebase/Plaid/StoreKit)
+- **Dependencies**: one SPM package, `sentry-cocoa` (pinned exact in `project.yml`, app
+  target only). No Firebase/Plaid/StoreKit; PostHog is called over HTTP without an SDK.
 
 ## Build and Development
 
@@ -56,7 +58,8 @@ Edit build settings, bundle ids, entitlements and the marketing version in `proj
 
 ```
 CardWise/
-├── App/                    # App entry point (CardWiseApp.swift)
+├── App/                    # App entry point (CardWiseApp.swift), AppConfig,
+│                           # ProductAnalytics (PostHog), CrashReporting (Sentry)
 ├── DesignSystem/           # Shared colors, typography, components
 ├── Models/                 # Data models
 │   ├── CreditCard.swift    # Card, rewards, rotating/selectable configs
@@ -114,6 +117,31 @@ Calculates best card for a category considering:
 2. `MerchantDatabase` maps merchant → category
 3. `RecommendationEngine` evaluates all user cards
 4. Results sorted by estimated reward value
+
+## Analytics and crash reports
+
+Modelled on Orbit's design. Keep the data minimal; do not widen it without updating the
+privacy policy, `PrivacyInfo.xcprivacy` and the App Store privacy answers together.
+
+- **`App/ProductAnalytics.swift`** posts to PostHog's capture API (`/i/v0/e/`) directly: no
+  SDK, autocapture, screen recording, feature flags or stored identifier. `distinct_id` is a
+  random in-memory UUID per process; `$session_id` is a UUIDv7 rotated after 30 idle minutes,
+  24 hours or a backwards clock; `$process_person_profile` is false. Events are a fixed
+  enum: `app_opened`, `onboarding_completed`, `card_added`, `spending_logged` (`source`:
+  manual/recommend/receipt), `receipt_scan_finished` (`result`: success/failed), plus
+  app/OS version, language and `environment` (production/testflight). Never send card ids or
+  names, amounts, merchants, categories, notes, receipt text, location or error text.
+  `CardWiseTests/ProductAnalyticsTests.swift` pins the property allowlist.
+- **`App/CrashReporting.swift`** starts sentry-cocoa with PII, breadcrumbs, tracing, network
+  capture, screenshots, view hierarchy, logs and session tracking off; `beforeSend` drops
+  user/request/extra/tags/mechanism data, keeps only allowlisted context keys and masks URLs,
+  emails and 6+ digit runs. `CardWiseTests/CrashReportingTests.swift` pins this.
+- **Gates**: both run only when the token/DSN in `App/AppConfig.swift` is non-empty, the
+  build is Release and not under XCTest, and **Settings → Privacy → Usage analytics and
+  crash reports** (`usageAnalyticsEnabled`, default on) is on. Debug and simulator test
+  runs send nothing. The token and DSN are public, write-only values.
+- App Store privacy label: Product Interaction (Analytics), Crash Data (App Functionality),
+  Other Diagnostic Data (Analytics, App Functionality); all not linked, not tracking.
 
 ## Public repository: keep internal notes local
 

@@ -768,7 +768,8 @@ struct QuickRecommendSheet: View {
                             note: nil,
                             cardViewModel: cardViewModel,
                             notifyCapAlerts: NotificationService.shared.shouldSendSpendingCapAlerts(),
-                            purchaseConditions: conditions
+                            purchaseConditions: conditions,
+                            source: .recommend
                         )
                         dismiss()
                     }

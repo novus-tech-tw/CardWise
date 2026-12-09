@@ -51,7 +51,8 @@ class SpendingViewModel: ObservableObject {
         notifyCapAlerts: Bool = false,
         settings: RecommendationSettings? = nil,
         includeConditionalRewards: Bool = false,
-        purchaseConditions: PurchaseConditions? = nil
+        purchaseConditions: PurchaseConditions? = nil,
+        source: AnalyticsEvent.SpendingSource = .manual
     ) throws {
         // Calculate reward earned
         guard let userCard = cardViewModel.getUserCard(byCardId: cardUsed),
@@ -86,6 +87,8 @@ class SpendingViewModel: ObservableObject {
 
         spendings.insert(spending, at: 0)
         saveSpendings()
+        // Only where the entry came from; never the amount, merchant or card.
+        ProductAnalytics.capture(.spendingLogged(source: source))
 
         if notifyCapAlerts {
             SpendingCapTracker.shared.checkAndNotify(

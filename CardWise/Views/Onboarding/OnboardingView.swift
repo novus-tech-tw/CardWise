@@ -162,6 +162,7 @@ struct OnboardingGetStartedPage: View {
             VStack(spacing: 12) {
                 Button {
                     hasCompletedOnboarding = true
+                    ProductAnalytics.capture(.onboardingCompleted)
                 } label: {
                     Text("Get Started")
                 }

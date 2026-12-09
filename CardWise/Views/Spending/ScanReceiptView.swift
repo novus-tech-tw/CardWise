@@ -281,9 +281,10 @@ struct ScanReceiptView: View {
 
             // Auto-select best card
             updateRecommendedCard()
-
+            ProductAnalytics.capture(.receiptScanFinished(result: .success))
         } catch {
             errorMessage = error.localizedDescription
+            ProductAnalytics.capture(.receiptScanFinished(result: .failed))
         }
 
         isProcessing = false
@@ -319,7 +320,8 @@ struct ScanReceiptView: View {
             note: "Scanned from receipt",
             cardViewModel: cardViewModel,
             notifyCapAlerts: NotificationService.shared.shouldSendSpendingCapAlerts(),
-            purchaseConditions: conditions
+            purchaseConditions: conditions,
+            source: .receipt
         )
 
         dismiss()
