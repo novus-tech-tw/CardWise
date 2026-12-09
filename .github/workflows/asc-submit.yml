@@ -1,0 +1,69 @@
+name: ASC prepare + submit
+
+# Prepares an App Store version via the App Store Connect API (creates it if
+# needed, sets What's New on every language, attaches a verified VALID build)
+# and, only when explicitly asked, submits it for review. Split in two on
+# purpose: `submit: false` (the default) is fully reversible, so inspect the
+# version first, then re-run with `submit: true`.
+#
+# releaseType is AFTER_APPROVAL: the version goes live automatically once Apple
+# approves it. Ported from the Orbit app (novus-tech-tw/orbit).
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Marketing version, e.g. 1.0.6"
+        required: true
+      build:
+        description: "Build number to attach, e.g. 26"
+        required: true
+      whats_new:
+        description: "Release notes (applied to every language)"
+        required: true
+      submit:
+        description: "Actually submit for review (irreversible)"
+        type: boolean
+        default: false
+      replace_in_review:
+        description: "Withdraw this same version if it is waiting for review, to replace its build"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    # GitHub-hosted only: this job holds the App Store Connect key.
+    runs-on: ubuntu-24.04
+    if: github.ref == 'refs/heads/main'
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: Scripts/asc
+          persist-credentials: false
+
+      - name: Install ASC helper dependencies (hash-locked)
+        run: |
+          python3 -m venv "$RUNNER_TEMP/asc-venv"
+          "$RUNNER_TEMP/asc-venv/bin/pip" install --quiet --require-hashes --no-deps -r Scripts/asc/requirements-asc.txt
+
+      - name: Prepare version
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8_BASE64 }}
+          APP_ID: "6776198130"
+          # Inputs go through env, never interpolated into the shell/script body.
+          IN_VERSION: ${{ inputs.version }}
+          IN_BUILD: ${{ inputs.build }}
+          IN_WHATS_NEW: ${{ inputs.whats_new }}
+          IN_SUBMIT: ${{ inputs.submit }}
+          IN_REPLACE_IN_REVIEW: ${{ inputs.replace_in_review }}
+        run: |
+          # Requires the build's preReleaseVersion to equal IN_VERSION and the
+          # build to be VALID; rejects ambiguous matches and unexpected
+          # reviewSubmission items before writing anything.
+          "$RUNNER_TEMP/asc-venv/bin/python" Scripts/asc/asc_submit.py
