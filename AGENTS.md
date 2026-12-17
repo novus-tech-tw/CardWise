@@ -14,10 +14,11 @@ The app is **free and local-first** — no accounts, no CardWise-operated backen
 lives on-device via SwiftData and syncs across the user's own devices through CloudKit
 (private database, with a local-only fallback when iCloud is unavailable). Note: sync in
 TestFlight/App Store builds requires the CloudKit schema to be deployed to Production in
-the CloudKit Console. The app makes exactly two read-only network calls of its own: a card-catalog
-refresh from GitHub raw (`RemoteCatalogService`) and an App Store version check against
-`itunes.apple.com` (`AppUpdateChecker`). The opt-in Nearby screen additionally asks Apple Maps
-(`MKLocalPointsOfInterestRequest`) for places around a one-shot, when-in-use location; the
+the CloudKit Console. The app makes three kinds of read-only network calls of its own: a card-catalog
+refresh from GitHub raw (`RemoteCatalogService`), an App Store version check against
+`itunes.apple.com` (`AppUpdateChecker`), and card-art image downloads from the issuer URLs in
+`cards.json` (`CardImageLoader` in `Utils/Extensions.swift`). The opt-in Nearby screen additionally
+asks Apple Maps (`MKLocalPointsOfInterestRequest`) for places around a one-shot, when-in-use location; the
 location is never stored or sent anywhere else. Live Activities are started locally with no
 push token. Release builds also send anonymous usage analytics (PostHog) and crash reports
 (Sentry); see "Analytics and crash reports" below. The credit-card reward database ships bundled with
