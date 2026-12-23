@@ -31,7 +31,7 @@ targets:
         # dSYMs for Sentry symbolication (Release already defaults to this).
         DEBUG_INFORMATION_FORMAT: dwarf-with-dsym
         TARGETED_DEVICE_FAMILY: "1"
-        MARKETING_VERSION: "1.0.6"
+        MARKETING_VERSION: "1.0.7"
         CURRENT_PROJECT_VERSION: "21"
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
@@ -93,7 +93,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: studio.tmj.cardwise.widget
         TARGETED_DEVICE_FAMILY: "1"
-        MARKETING_VERSION: "1.0.6"
+        MARKETING_VERSION: "1.0.7"
         CURRENT_PROJECT_VERSION: "21"
         GENERATE_INFOPLIST_FILE: NO
         INFOPLIST_FILE: CardWiseWidget/Info.plist

@@ -20,6 +20,16 @@ concurrency:
 
 jobs:
   widget-ui:
+    # SpringBoard can reuse previews from an earlier visit to the widget gallery.
+    # Keep the credit test on a fresh simulator so its first preview uses the saved balance.
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - suite: credits
+            filter: only-testing
+          - suite: remaining
+            filter: skip-testing
     runs-on: xcode-27
     timeout-minutes: 30
     steps:
@@ -43,9 +53,21 @@ jobs:
       - name: Create disposable simulator
         id: simulator
         run: |
-          runtime=$(xcrun simctl list runtimes -j | python3 -c 'import json,sys; rs=[r for r in json.load(sys.stdin)["runtimes"] if r["isAvailable"] and r["identifier"].startswith("com.apple.CoreSimulator.SimRuntime.iOS-")]; print(max(rs,key=lambda r: tuple(map(int,r["version"].split("."))))["identifier"])')
+          # Xcode can ship device-specific runtimes with the same iOS version.
+          device_type=com.apple.CoreSimulator.SimDeviceType.iPhone-17
+          runtime=$(xcrun simctl list runtimes -j | python3 -c '
+          import json, sys
+          compatible = [
+              r for r in json.load(sys.stdin)["runtimes"]
+              if r["isAvailable"] and r["platform"] == "iOS"
+              and any(d["identifier"] == sys.argv[1] for d in r["supportedDeviceTypes"])
+          ]
+          if not compatible:
+              sys.exit(f"No available iOS runtime supports {sys.argv[1]}")
+          print(max(compatible, key=lambda r: tuple(map(int, r["version"].split("."))))["identifier"])
+          ' "$device_type")
           echo "Widget acceptance runtime $runtime"
-          device=$(xcrun simctl create 'CardWise Widget Acceptance' com.apple.CoreSimulator.SimDeviceType.iPhone-17 "$runtime")
+          device=$(xcrun simctl create 'CardWise Widget Acceptance' "$device_type" "$runtime")
           echo "id=$device" >> "$GITHUB_OUTPUT"
           xcrun simctl boot "$device"
           # Xcode 27 ships no standalone Simulator.app; the booted device runs headless.
@@ -54,6 +76,7 @@ jobs:
       - name: Run widget acceptance test
         run: |
           xcodebuild test -project CardWise.xcodeproj -scheme CardWiseUI \
+            -${{ matrix.filter }}:CardWiseUITests/WalletWidgetTests/testUnusedCreditWidgetOpensRecordedCredit \
             -destination 'platform=iOS Simulator,id=${{ steps.simulator.outputs.id }}' \
             -resultBundlePath ui-smoke.xcresult -parallel-testing-enabled NO \
             -collect-test-diagnostics never -test-timeouts-enabled YES \
@@ -81,7 +104,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: widget-ui-results
+          name: widget-ui-results-${{ matrix.suite }}
           path: |
             ui-smoke.xcresult
             widget-extension.log

@@ -10,6 +10,10 @@ struct ReleaseNote: Identifiable, Equatable {
 /// Bundled "What's New" content. Edit `all` each release (newest first).
 enum ReleaseNotes {
     static let all: [ReleaseNote] = [
+        ReleaseNote(version: "1.0.7", highlights: [
+            "CardWise now sends anonymous usage data and crash reports to help us find and fix problems.",
+            "Both are on by default. To turn them off, go to Settings → Privacy → Usage analytics and crash reports."
+        ]),
         ReleaseNote(version: "1.0.6", highlights: [
             "Shopping Mode keeps your best card on the Lock Screen and in the Dynamic Island while you shop.",
             "Nearby shows the best card for stores around you. Your location is never saved.",
