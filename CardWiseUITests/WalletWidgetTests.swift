@@ -224,7 +224,9 @@ final class WalletWidgetTests: XCTestCase {
         let rendered = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
             self.visibleTextPoint(text, in: app) != nil
         }, object: nil)
-        XCTAssertEqual(XCTWaiter.wait(for: [rendered], timeout: 30), .completed,
+        let result = XCTWaiter.wait(for: [rendered], timeout: 30)
+        if result != .completed { attachScreenshot(app, name: "Widget preview timeout") }
+        XCTAssertEqual(result, .completed,
                        "The widget must render \(text) before its screenshot is accepted.")
     }
 
