@@ -33,9 +33,9 @@ class SpendingViewModel: ObservableObject {
         var errorDescription: String? {
             switch self {
             case .invalidAmount:
-                return "Enter a positive, finite purchase amount"
+                return String(localized: "Enter a positive, finite purchase amount")
             case .cardNotFound:
-                return "Card not found in your wallet"
+                return String(localized: "Card not found in your wallet")
             }
         }
     }

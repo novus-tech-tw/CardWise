@@ -40,27 +40,27 @@ enum SpendingCategory: String, CaseIterable, Codable, Identifiable, Sendable {
 
     var displayName: String {
         switch self {
-        case .dining: return "Dining"
-        case .grocery: return "Grocery"
-        case .gas: return "Gas"
-        case .travel: return "Travel"
-        case .streaming: return "Streaming"
-        case .drugstore: return "Drugstore"
-        case .homeImprovement: return "Home Improvement"
-        case .entertainment: return "Entertainment"
-        case .onlineShopping: return "Online Shopping"
-        case .transit: return "Transit"
-        case .utilities: return "Utilities"
-        case .wholesale: return "Wholesale Clubs"
+        case .dining: return String(localized: "Dining")
+        case .grocery: return String(localized: "Grocery")
+        case .gas: return String(localized: "Gas")
+        case .travel: return String(localized: "Travel")
+        case .streaming: return String(localized: "Streaming")
+        case .drugstore: return String(localized: "Drugstore")
+        case .homeImprovement: return String(localized: "Home Improvement")
+        case .entertainment: return String(localized: "Entertainment")
+        case .onlineShopping: return String(localized: "Online Shopping")
+        case .transit: return String(localized: "Transit")
+        case .utilities: return String(localized: "Utilities")
+        case .wholesale: return String(localized: "Wholesale Clubs")
         case .paypal: return "PayPal"
         case .amazon: return "Amazon"
-        case .fitness: return "Fitness"
-        case .phone: return "Phone/Internet"
-        case .internet: return "Internet/Cable"
-        case .shipping: return "Shipping"
-        case .advertising: return "Advertising"
-        case .officeSupplies: return "Office Supplies"
-        case .evCharging: return "EV Charging"
+        case .fitness: return String(localized: "Fitness")
+        case .phone: return String(localized: "Phone/Internet")
+        case .internet: return String(localized: "Internet/Cable")
+        case .shipping: return String(localized: "Shipping")
+        case .advertising: return String(localized: "Advertising")
+        case .officeSupplies: return String(localized: "Office Supplies")
+        case .evCharging: return String(localized: "EV Charging")
         case .apple: return "Apple"
         case .wholeFoods: return "Whole Foods"
         case .target: return "Target"
@@ -69,11 +69,11 @@ enum SpendingCategory: String, CaseIterable, Codable, Identifiable, Sendable {
         case .kohls: return "Kohls"
         case .gap: return "Gap"
         case .nordstrom: return "Nordstrom"
-        case .electronics: return "Electronics"
-        case .hotels: return "Hotels"
-        case .airlines: return "Airlines"
+        case .electronics: return String(localized: "Electronics")
+        case .hotels: return String(localized: "Hotels")
+        case .airlines: return String(localized: "Airlines")
         case .disney: return "Disney"
-        case .other: return "Other"
+        case .other: return String(localized: "Other")
         }
     }
 
@@ -124,9 +124,9 @@ enum CapPeriod: String, Codable {
 
     var displayName: String {
         switch self {
-        case .monthly: return "Monthly"
-        case .quarterly: return "Quarterly"
-        case .yearly: return "Yearly"
+        case .monthly: return String(localized: "Monthly")
+        case .quarterly: return String(localized: "Quarterly")
+        case .yearly: return String(localized: "Yearly")
         }
     }
 

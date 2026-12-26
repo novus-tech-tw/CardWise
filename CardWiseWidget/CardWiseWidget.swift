@@ -16,17 +16,17 @@ struct WidgetData {
     let rewardsThisMonth: Double
     var purchaseContext: String?
     var explanation: String?
-    var statsTitle = "This Month"
+    var statsTitle = String(localized: "This Month")
     var recommendationURL: URL?
 
     static let placeholder = WidgetData(
-        topCategory: "Dining",
+        topCategory: String(localized: "Dining"),
         topCategoryIcon: "fork.knife",
         bestCard: "Amex Gold",
         bestCardColor: "#B8860B",
         bestCardImageURL: nil,
         rewardRate: "4x",
-        rotatingCategories: ["Gas", "EV Charging"],
+        rotatingCategories: [String(localized: "Gas"), String(localized: "EV Charging")],
         rotatingCard: "Chase Freedom Flex",
         spendingThisMonth: 1250,
         rewardsThisMonth: 45.50
@@ -37,7 +37,7 @@ struct WidgetData {
             return WidgetData(
                 topCategory: payload.topCategory,
                 topCategoryIcon: payload.topCategoryIcon,
-                bestCard: payload.isStale(at: date) ? "Open CardWise to refresh" : payload.bestCard,
+                bestCard: payload.isStale(at: date) ? String(localized: "Open CardWise to refresh") : payload.bestCard,
                 bestCardColor: payload.bestCardColor,
                 bestCardImageURL: nil,
                 rewardRate: payload.isStale(at: date) ? "–" : payload.rewardRate,
@@ -46,16 +46,16 @@ struct WidgetData {
                 spendingThisMonth: payload.spendingThisMonth,
                 rewardsThisMonth: payload.rewardsThisMonth,
                 purchaseContext: payload.purchaseContext,
-                explanation: payload.isStale(at: date) ? "Saved estimate has expired" : payload.explanation,
-                statsTitle: payload.isStale(at: date) ? "Saved Month" : "This Month",
+                explanation: payload.isStale(at: date) ? String(localized: "Saved estimate has expired") : payload.explanation,
+                statsTitle: payload.isStale(at: date) ? String(localized: "Saved Month", comment: "Widget heading for month totals from an expired saved snapshot") : String(localized: "This Month"),
                 recommendationURL: payload.recommendationURL
             )
         }
 
         return WidgetData(
-            topCategory: "Dining",
+            topCategory: String(localized: "Dining"),
             topCategoryIcon: "fork.knife",
-            bestCard: "Add Cards",
+            bestCard: String(localized: "Add Cards"),
             bestCardColor: "#808080",
             bestCardImageURL: nil,
             rewardRate: "-",
@@ -239,7 +239,7 @@ struct CardWiseWidgetMediumView: View {
                             .font(.caption)
                             .foregroundStyle(.secondary)
                         Spacer()
-                        Text("$\(Int(entry.data.spendingThisMonth))")
+                        Text(verbatim: "$\(Int(entry.data.spendingThisMonth))")
                             .font(.subheadline)
                             .fontWeight(.medium)
                     }
@@ -249,7 +249,7 @@ struct CardWiseWidgetMediumView: View {
                             .font(.caption)
                             .foregroundStyle(.secondary)
                         Spacer()
-                        Text("$\(String(format: "%.2f", entry.data.rewardsThisMonth))")
+                        Text(verbatim: "$\(String(format: "%.2f", entry.data.rewardsThisMonth))")
                             .font(.subheadline)
                             .fontWeight(.medium)
                             .foregroundStyle(.green)

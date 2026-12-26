@@ -1,0 +1,1059 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Compare my cards with ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "قارن بطاقاتي في ${applicationName}"
+            ]
+          }
+        },
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "Compare my cards with ${applicationName}"
+            ]
+          }
+        },
+        "es" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Compara mis tarjetas con ${applicationName}"
+            ]
+          }
+        },
+        "id" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Bandingkan kartu saya dengan ${applicationName}"
+            ]
+          }
+        },
+        "ja" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName}でカードを比較して"
+            ]
+          }
+        },
+        "kk" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName} арқылы карталарымды салыстыр"
+            ]
+          }
+        },
+        "ko" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName}에서 내 카드 비교해 줘"
+            ]
+          }
+        },
+        "ms" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Bandingkan kad saya dengan ${applicationName}"
+            ]
+          }
+        },
+        "ru" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Сравни мои карты в ${applicationName}"
+            ]
+          }
+        },
+        "th" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "เปรียบเทียบบัตรของฉันด้วย ${applicationName}"
+            ]
+          }
+        },
+        "uz" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName} ilovasida kartalarimni taqqosla"
+            ]
+          }
+        },
+        "vi" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "So sánh thẻ của tôi bằng ${applicationName}"
+            ]
+          }
+        },
+        "zh-Hans" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "用 ${applicationName} 比较我的卡片"
+            ]
+          }
+        },
+        "zh-Hant" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "用 ${applicationName} 比較我的卡片"
+            ]
+          }
+        }
+      }
+    },
+    "End shopping mode in ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "أوقف وضع التسوق في ${applicationName}"
+            ]
+          }
+        },
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "End shopping mode in ${applicationName}"
+            ]
+          }
+        },
+        "es" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Termina el modo compras en ${applicationName}"
+            ]
+          }
+        },
+        "id" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Akhiri mode belanja di ${applicationName}"
+            ]
+          }
+        },
+        "ja" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName}でショッピングモードを終了して"
+            ]
+          }
+        },
+        "kk" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName} қолданбасында сауда режимін аяқта"
+            ]
+          }
+        },
+        "ko" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName}에서 쇼핑 모드 종료해 줘"
+            ]
+          }
+        },
+        "ms" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Tamatkan mod beli-belah dalam ${applicationName}"
+            ]
+          }
+        },
+        "ru" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Заверши режим покупок в ${applicationName}"
+            ]
+          }
+        },
+        "th" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "จบโหมดช้อปปิ้งใน ${applicationName}"
+            ]
+          }
+        },
+        "uz" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName} ilovasida xarid rejimini tugat"
+            ]
+          }
+        },
+        "vi" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Kết thúc chế độ mua sắm trong ${applicationName}"
+            ]
+          }
+        },
+        "zh-Hans" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "在 ${applicationName} 中结束购物模式"
+            ]
+          }
+        },
+        "zh-Hant" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "在 ${applicationName} 結束購物模式"
+            ]
+          }
+        }
+      }
+    },
+    "Find my best card with ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "اعثر على أفضل بطاقة لي في ${applicationName}"
+            ]
+          }
+        },
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "Find my best card with ${applicationName}"
+            ]
+          }
+        },
+        "es" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Busca mi mejor tarjeta con ${applicationName}"
+            ]
+          }
+        },
+        "id" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Cari kartu terbaik saya dengan ${applicationName}"
+            ]
+          }
+        },
+        "ja" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName}で最適なカードを探して"
+            ]
+          }
+        },
+        "kk" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName} арқылы ең тиімді картамды тап"
+            ]
+          }
+        },
+        "ko" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName}에서 최적의 카드 찾아 줘"
+            ]
+          }
+        },
+        "ms" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Cari kad terbaik saya dengan ${applicationName}"
+            ]
+          }
+        },
+        "ru" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Найди лучшую карту в ${applicationName}"
+            ]
+          }
+        },
+        "th" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "หาบัตรที่ดีที่สุดของฉันด้วย ${applicationName}"
+            ]
+          }
+        },
+        "uz" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName} ilovasida eng yaxshi kartamni top"
+            ]
+          }
+        },
+        "vi" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Tìm thẻ tốt nhất của tôi bằng ${applicationName}"
+            ]
+          }
+        },
+        "zh-Hans" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "用 ${applicationName} 查找我的最佳卡片"
+            ]
+          }
+        },
+        "zh-Hant" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "用 ${applicationName} 找我的最佳卡片"
+            ]
+          }
+        }
+      }
+    },
+    "Find my best saved offer in ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "اعثر على أفضل عرض محفوظ لي في ${applicationName}"
+            ]
+          }
+        },
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "Find my best saved offer in ${applicationName}"
+            ]
+          }
+        },
+        "es" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Busca mi mejor oferta guardada en ${applicationName}"
+            ]
+          }
+        },
+        "id" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Cari penawaran tersimpan terbaik saya di ${applicationName}"
+            ]
+          }
+        },
+        "ja" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName}で最適な保存済みオファーを探して"
+            ]
+          }
+        },
+        "kk" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName} қолданбасында ең тиімді сақталған ұсынысымды тап"
+            ]
+          }
+        },
+        "ko" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName}에서 최적의 저장된 오퍼 찾아 줘"
+            ]
+          }
+        },
+        "ms" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Cari tawaran disimpan terbaik saya dalam ${applicationName}"
+            ]
+          }
+        },
+        "ru" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Найди лучшее сохранённое предложение в ${applicationName}"
+            ]
+          }
+        },
+        "th" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "หาข้อเสนอที่ดีที่สุดที่บันทึกไว้ของฉันใน ${applicationName}"
+            ]
+          }
+        },
+        "uz" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName} ilovasida eng yaxshi saqlangan taklifimni top"
+            ]
+          }
+        },
+        "vi" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Tìm ưu đãi đã lưu tốt nhất của tôi trong ${applicationName}"
+            ]
+          }
+        },
+        "zh-Hans" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "在 ${applicationName} 中查找我的最佳已存优惠"
+            ]
+          }
+        },
+        "zh-Hant" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "在 ${applicationName} 找我的最佳已存優惠"
+            ]
+          }
+        }
+      }
+    },
+    "Show bonus categories in ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "اعرض فئات المكافآت الإضافية في ${applicationName}"
+            ]
+          }
+        },
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "Show bonus categories in ${applicationName}"
+            ]
+          }
+        },
+        "es" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Muestra las categorías con bono en ${applicationName}"
+            ]
+          }
+        },
+        "id" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Tampilkan kategori bonus di ${applicationName}"
+            ]
+          }
+        },
+        "ja" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName}でボーナスカテゴリを表示して"
+            ]
+          }
+        },
+        "kk" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName} қолданбасында бонустық санаттарды көрсет"
+            ]
+          }
+        },
+        "ko" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName}에서 보너스 카테고리 보여 줘"
+            ]
+          }
+        },
+        "ms" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Tunjukkan kategori bonus dalam ${applicationName}"
+            ]
+          }
+        },
+        "ru" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Покажи бонусные категории в ${applicationName}"
+            ]
+          }
+        },
+        "th" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "แสดงหมวดโบนัสใน ${applicationName}"
+            ]
+          }
+        },
+        "uz" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName} ilovasida bonus toifalarini koʻrsat"
+            ]
+          }
+        },
+        "vi" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Hiển thị danh mục thưởng trong ${applicationName}"
+            ]
+          }
+        },
+        "zh-Hans" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "在 ${applicationName} 中显示加成类别"
+            ]
+          }
+        },
+        "zh-Hant" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "在 ${applicationName} 顯示加碼類別"
+            ]
+          }
+        }
+      }
+    },
+    "Show card deadlines in ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "اعرض مواعيد البطاقات في ${applicationName}"
+            ]
+          }
+        },
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "Show card deadlines in ${applicationName}"
+            ]
+          }
+        },
+        "es" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Muestra las fechas límite de mis tarjetas en ${applicationName}"
+            ]
+          }
+        },
+        "id" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Tampilkan tenggat kartu di ${applicationName}"
+            ]
+          }
+        },
+        "ja" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName}でカードの期限を表示して"
+            ]
+          }
+        },
+        "kk" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName} қолданбасында карта мерзімдерін көрсет"
+            ]
+          }
+        },
+        "ko" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName}에서 카드 마감일 보여 줘"
+            ]
+          }
+        },
+        "ms" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Tunjukkan tarikh akhir kad dalam ${applicationName}"
+            ]
+          }
+        },
+        "ru" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Покажи сроки по картам в ${applicationName}"
+            ]
+          }
+        },
+        "th" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "แสดงกำหนดเวลาของบัตรใน ${applicationName}"
+            ]
+          }
+        },
+        "uz" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName} ilovasida karta muddatlarini koʻrsat"
+            ]
+          }
+        },
+        "vi" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Hiển thị hạn chót của thẻ trong ${applicationName}"
+            ]
+          }
+        },
+        "zh-Hans" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "在 ${applicationName} 中显示卡片截止日期"
+            ]
+          }
+        },
+        "zh-Hant" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "在 ${applicationName} 顯示卡片期限"
+            ]
+          }
+        }
+      }
+    },
+    "Show my saved offers in ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "اعرض عروضي المحفوظة في ${applicationName}"
+            ]
+          }
+        },
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "Show my saved offers in ${applicationName}"
+            ]
+          }
+        },
+        "es" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Muestra mis ofertas guardadas en ${applicationName}"
+            ]
+          }
+        },
+        "id" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Tampilkan penawaran tersimpan saya di ${applicationName}"
+            ]
+          }
+        },
+        "ja" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName}で保存済みオファーを表示して"
+            ]
+          }
+        },
+        "kk" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName} қолданбасында сақталған ұсыныстарымды көрсет"
+            ]
+          }
+        },
+        "ko" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName}에서 저장된 오퍼 보여 줘"
+            ]
+          }
+        },
+        "ms" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Tunjukkan tawaran disimpan saya dalam ${applicationName}"
+            ]
+          }
+        },
+        "ru" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Покажи мои сохранённые предложения в ${applicationName}"
+            ]
+          }
+        },
+        "th" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "แสดงข้อเสนอที่บันทึกไว้ของฉันใน ${applicationName}"
+            ]
+          }
+        },
+        "uz" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName} ilovasida saqlangan takliflarimni koʻrsat"
+            ]
+          }
+        },
+        "vi" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Hiển thị ưu đãi đã lưu của tôi trong ${applicationName}"
+            ]
+          }
+        },
+        "zh-Hans" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "在 ${applicationName} 中显示我的已存优惠"
+            ]
+          }
+        },
+        "zh-Hant" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "在 ${applicationName} 顯示我的已存優惠"
+            ]
+          }
+        }
+      }
+    },
+    "Show unused credits in ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "اعرض الأرصدة غير المستخدمة في ${applicationName}"
+            ]
+          }
+        },
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "Show unused credits in ${applicationName}"
+            ]
+          }
+        },
+        "es" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Muestra los créditos sin usar en ${applicationName}"
+            ]
+          }
+        },
+        "id" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Tampilkan kredit yang belum dipakai di ${applicationName}"
+            ]
+          }
+        },
+        "ja" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName}で未使用のクレジットを表示して"
+            ]
+          }
+        },
+        "kk" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName} қолданбасында пайдаланылмаған өтемақыларды көрсет"
+            ]
+          }
+        },
+        "ko" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName}에서 미사용 크레딧 보여 줘"
+            ]
+          }
+        },
+        "ms" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Tunjukkan kredit belum guna dalam ${applicationName}"
+            ]
+          }
+        },
+        "ru" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Покажи неиспользованные компенсации в ${applicationName}"
+            ]
+          }
+        },
+        "th" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "แสดงเครดิตที่ยังไม่ได้ใช้ใน ${applicationName}"
+            ]
+          }
+        },
+        "uz" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName} ilovasida foydalanilmagan qaytarimlarni koʻrsat"
+            ]
+          }
+        },
+        "vi" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Hiển thị khoản ghi có chưa dùng trong ${applicationName}"
+            ]
+          }
+        },
+        "zh-Hans" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "在 ${applicationName} 中显示未用抵扣"
+            ]
+          }
+        },
+        "zh-Hant" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "在 ${applicationName} 顯示未使用的刷卡金"
+            ]
+          }
+        }
+      }
+    },
+    "Start shopping mode in ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "ابدأ وضع التسوق في ${applicationName}"
+            ]
+          }
+        },
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "Start shopping mode in ${applicationName}"
+            ]
+          }
+        },
+        "es" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Inicia el modo compras en ${applicationName}"
+            ]
+          }
+        },
+        "id" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Mulai mode belanja di ${applicationName}"
+            ]
+          }
+        },
+        "ja" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName}でショッピングモードを開始して"
+            ]
+          }
+        },
+        "kk" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName} қолданбасында сауда режимін баста"
+            ]
+          }
+        },
+        "ko" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName}에서 쇼핑 모드 시작해 줘"
+            ]
+          }
+        },
+        "ms" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Mulakan mod beli-belah dalam ${applicationName}"
+            ]
+          }
+        },
+        "ru" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Включи режим покупок в ${applicationName}"
+            ]
+          }
+        },
+        "th" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "เริ่มโหมดช้อปปิ้งใน ${applicationName}"
+            ]
+          }
+        },
+        "uz" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName} ilovasida xarid rejimini boshla"
+            ]
+          }
+        },
+        "vi" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Bắt đầu chế độ mua sắm trong ${applicationName}"
+            ]
+          }
+        },
+        "zh-Hans" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "在 ${applicationName} 中开启购物模式"
+            ]
+          }
+        },
+        "zh-Hant" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "在 ${applicationName} 開始購物模式"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

@@ -209,11 +209,11 @@ enum OCRError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .invalidImage:
-            return "Could not process the image"
+            return String(localized: "Could not process the image")
         case .noTextFound:
-            return "No text found in the image"
+            return String(localized: "No text found in the image")
         case .processingFailed:
-            return "Failed to process the receipt"
+            return String(localized: "Failed to process the receipt")
         }
     }
 }

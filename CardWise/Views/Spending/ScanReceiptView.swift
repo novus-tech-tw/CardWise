@@ -57,8 +57,8 @@ struct ScanReceiptView: View {
                         VStack(spacing: 16) {
                             AppEmptyState(
                                 icon: "camera.viewfinder",
-                                title: "Scan a Receipt",
-                                message: "Choose a photo from your library or take a new one"
+                                title: String(localized: "Scan a Receipt"),
+                                message: String(localized: "Choose a photo from your library or take a new one")
                             )
 
                             PhotosPicker(selection: $selectedItem, matching: .images) {
@@ -100,9 +100,9 @@ struct ScanReceiptView: View {
                                     .font(.app(.caption))
                                     .foregroundStyle(Theme.textSecondary)
                                 HStack {
-                                    Text("$")
+                                    Text(verbatim: "$")
                                         .foregroundStyle(Theme.textSecondary)
-                                    TextField("0.00", text: $amount)
+                                    TextField(String("0.00"), text: $amount)
                                         .keyboardType(.decimalPad)
                                         .font(.app(.body))
                                 }
@@ -317,7 +317,7 @@ struct ScanReceiptView: View {
             category: selectedCategory,
             cardUsed: cardId,
             date: date,
-            note: "Scanned from receipt",
+            note: String(localized: "Scanned from receipt"),
             cardViewModel: cardViewModel,
             notifyCapAlerts: NotificationService.shared.shouldSendSpendingCapAlerts(),
             purchaseConditions: conditions,

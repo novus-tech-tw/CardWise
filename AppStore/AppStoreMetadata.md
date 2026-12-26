@@ -1,5 +1,9 @@
 # CardWise - App Store Metadata
 
+Localized name, subtitle, keywords, promotional text and description for all 13 App Store
+locales are in `store-listing.json` (English is the source; `Scripts/localization.py check`
+enforces the length limits). The sections below remain the English reference.
+
 ## App Name
 CardWise - Credit Card Rewards
 

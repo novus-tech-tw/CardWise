@@ -79,7 +79,7 @@ struct RecommendView: View {
                     // Merchant search with autocomplete
                     VStack(alignment: .leading, spacing: 0) {
                         AppSearchField(
-                            placeholder: "Search merchant (e.g., Costco, Starbucks)",
+                            placeholder: String(localized: "Search merchant (e.g., Costco, Starbucks)"),
                             text: $searchText,
                             focused: $isSearchFocused
                         )
@@ -133,7 +133,7 @@ struct RecommendView: View {
                                             Text(item.query)
                                                 .foregroundStyle(Theme.textPrimary)
                                             if let category = item.spendingCategory {
-                                                Text("(\(category.displayName))")
+                                                Text(verbatim: "(\(category.displayName))")
                                                     .font(.app(.caption))
                                                     .foregroundStyle(Theme.textSecondary)
                                             }
@@ -299,9 +299,9 @@ struct RecommendView: View {
                             .font(.app(.body))
                             .foregroundStyle(Theme.textPrimary)
                         Spacer()
-                        Text("$")
+                        Text(verbatim: "$")
                             .foregroundStyle(Theme.textPrimary)
-                        TextField("100", text: $amount)
+                        TextField(String("100"), text: $amount)
                             .keyboardType(.decimalPad)
                             .focused($isAmountFocused)
                             .multilineTextAlignment(.trailing)
@@ -329,15 +329,15 @@ struct RecommendView: View {
                 if cardViewModel.userCards.isEmpty {
                     AppEmptyState(
                         icon: "creditcard",
-                        title: "No Cards",
-                        message: "Add cards to your wallet to get recommendations"
+                        title: String(localized: "No Cards"),
+                        message: String(localized: "Add cards to your wallet to get recommendations")
                     )
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                 } else if recommendations.isEmpty {
                     AppEmptyState(
                         icon: "questionmark.circle",
-                        title: "No Recommendations",
-                        message: "Enter a purchase amount greater than zero to compare your cards"
+                        title: String(localized: "No Recommendations"),
+                        message: String(localized: "Enter a purchase amount greater than zero to compare your cards")
                     )
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                 } else {
@@ -426,9 +426,9 @@ struct RecommendView: View {
     }
 
     private var categorySource: String {
-        if overrideMerchant == MerchantOffer.merchantKey(searchText), overriddenCategory != nil { return "Chosen category" }
-        if merchantPreferences.savedCategory(for: searchText) != nil { return "Saved category" }
-        return detectedCategory != nil ? "Suggested category" : "Tap to change category"
+        if overrideMerchant == MerchantOffer.merchantKey(searchText), overriddenCategory != nil { return String(localized: "Chosen category") }
+        if merchantPreferences.savedCategory(for: searchText) != nil { return String(localized: "Saved category") }
+        return detectedCategory != nil ? String(localized: "Suggested category") : String(localized: "Tap to change category")
     }
 
     private var purchase: PurchaseContext {
@@ -443,7 +443,7 @@ struct RecommendView: View {
             do {
                 try await ShoppingActivityController.start(purchase: purchase, recommendations: recs)
                 saveRecentPurchase()
-                activityMessage = "\(recs.first.map { $0.userCard.nickname ?? $0.card.name } ?? "Your best card") is now on your Lock Screen."
+                activityMessage = String(localized: "\(recs.first.map { $0.userCard.nickname ?? $0.card.name } ?? String(localized: "Your best card")) is now on your Lock Screen.")
             } catch {
                 activityMessage = error.localizedDescription
             }
@@ -515,7 +515,7 @@ struct RecommendationDetailRow: View {
                         .font(.app(.subheadline))
                         .foregroundStyle(Theme.textSecondary)
 
-                    Text("estimated")
+                    Text("estimated", comment: "Caption under an estimated reward amount")
                         .font(.app(.caption2))
                         .foregroundStyle(Theme.textSecondary)
                 }
@@ -593,7 +593,7 @@ struct CategoryPickerView: View {
         NavigationStack {
             VStack(spacing: 0) {
                 AppSearchField(
-                    placeholder: "Search categories (e.g. Dining, Travel)",
+                    placeholder: String(localized: "Search categories (e.g. Dining, Travel)"),
                     text: $search,
                     focused: $isSearchFocused
                 )
@@ -605,8 +605,8 @@ struct CategoryPickerView: View {
                     if filteredCategories.isEmpty {
                         AppEmptyState(
                             icon: "magnifyingglass",
-                            title: "No Categories Found",
-                            message: "Try searching with a different term"
+                            title: String(localized: "No Categories Found"),
+                            message: String(localized: "Try searching with a different term")
                         )
                         .padding(.top, 40)
                     } else {

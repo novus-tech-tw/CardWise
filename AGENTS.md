@@ -144,6 +144,23 @@ privacy policy, `PrivacyInfo.xcprivacy` and the App Store privacy answers togeth
 - App Store privacy label: Product Interaction (Analytics), Crash Data (App Functionality),
   Other Diagnostic Data (Analytics, App Functionality); all not linked, not tracking.
 
+## Localization
+
+The app, its widget and the store listing ship in 14 languages: English (source), zh-Hant,
+zh-Hans, ja, ko, es, id, ms, vi, th, ru, kk, uz (Latin) and ar (right to left).
+
+- Every user-visible string must be localizable. A literal passed straight to SwiftUI
+  (`Text("…")`, `Button("…")`) or to App Intents already is; a literal that becomes a `String`
+  must be written as `String(localized: "…")`. Use `Text(verbatim:)` for text with nothing to
+  translate. Never display an enum `rawValue`.
+- Stay in English by design: card, issuer and merchant names and everything else in
+  `cards.json` / `MockData.swift`, the merchant-brand categories, and the body of the in-app
+  privacy policy and terms (`LegalView.swift`).
+- After changing text run `Scripts/sync_strings.sh`, then add the missing translations
+  (`Scripts/README.md`, "Localization"). CI fails when a string is missing in any language.
+- There are no plural variants: word counted strings so they read correctly for any number.
+- Store listing copy per App Store locale lives in `AppStore/store-listing.json`.
+
 ## Public repository: keep internal notes local
 
 This repository is public. Do not commit internal decision records, research, review

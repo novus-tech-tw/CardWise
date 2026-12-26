@@ -14,6 +14,10 @@ settings:
   base:
     SWIFT_VERSION: "5.9"
     DEVELOPMENT_TEAM: "K434CK85HW"
+    # The compiler writes every localizable string it sees to .stringsdata, which
+    # Scripts/sync_strings.sh merges into the String Catalogs (*.xcstrings).
+    SWIFT_EMIT_LOC_STRINGS: YES
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
 
 targets:
   CardWise:

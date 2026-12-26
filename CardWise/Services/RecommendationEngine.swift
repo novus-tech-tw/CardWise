@@ -157,7 +157,7 @@ final class RecommendationEngine {
         let date = request.date
         let settings = request.settings
         let spendings = request.spendings
-        let base = RewardOption(multiplier: card.baseReward, isPercentage: card.baseIsPercentage, reason: "Base reward")
+        let base = RewardOption(multiplier: card.baseReward, isPercentage: card.baseIsPercentage, reason: String(localized: "Base reward"))
         let eligible = eligibleOptions(card: card, userCard: userCard, request: request)
         var context = eligible.context
         let activation = eligible.needsActivation
@@ -176,26 +176,26 @@ final class RecommendationEngine {
         let remaining = best.remaining
         let estimated = best.estimate
         if let remaining, let rule = option.cap {
-            context.append("\(remaining.formatted(.currency(code: "USD"))) bonus spending left; resets \(rule.period.interval(containing: date).end.formatted(date: .abbreviated, time: .omitted)).")
+            context.append(String(localized: "\(remaining.formatted(.currency(code: "USD"))) bonus spending left; resets \(rule.period.interval(containing: date).end.formatted(date: .abbreviated, time: .omitted))."))
             if remaining == 0 {
-                context.append("Bonus cap exhausted. This purchase earns the base rate.")
+                context.append(String(localized: "Bonus cap exhausted. This purchase earns the base rate."))
             } else if remaining < amount {
-                context.append("\(remaining.formatted(.currency(code: "USD"))) earns the bonus; the rest earns the base rate.")
+                context.append(String(localized: "\(remaining.formatted(.currency(code: "USD"))) earns the bonus; the rest earns the base rate."))
             }
         }
         if !option.isPercentage || !card.baseIsPercentage {
-            context.append("Points valued at \((value * 100).formatted(.number.precision(.fractionLength(0...2))))¢ each (your estimate).")
+            context.append(String(localized: "Points valued at \((value * 100).formatted(.number.precision(.fractionLength(0...2))))¢ each (your estimate)."))
         }
         let progress = signUpBonusProgress(card: card, userCard: userCard, spendings: spendings, asOf: date)
         if settings.ranking == .signupFirst, progress?.isInProgress == true {
-            context.append("Sign-up goal prioritized; bonus value is excluded from this purchase estimate.")
+            context.append(String(localized: "Sign-up goal prioritized; bonus value is excluded from this purchase estimate."))
         }
         let exhausted = remaining == 0
         return CardRecommendation(
             id: userCard.id, card: card, userCard: userCard,
             effectiveReward: exhausted ? base.multiplier : option.multiplier,
             isPercentage: exhausted ? base.isPercentage : option.isPercentage,
-            estimatedReward: estimated, reason: exhausted ? "Base reward (bonus cap exhausted)" : option.reason,
+            estimatedReward: estimated, reason: exhausted ? String(localized: "Base reward (bonus cap exhausted)") : option.reason,
             isRotating: option.isRotating || activation,
             isSelectable: option.isSelectable,
             needsActivation: activation,
@@ -213,36 +213,36 @@ final class RecommendationEngine {
             if let note = reward.note {
                 let confirmed = request.purchaseConditions?.confirms(cardID: card.id, reward: reward) ?? request.includeConditionalRewards
                 if reward.requiresPurchaseConfirmation && !confirmed {
-                    result.context.append("Not included: \(reward.displayMultiplier) requires \(note). Confirm this rate’s specific terms only if they apply.")
+                    result.context.append(String(localized: "Not included: \(reward.displayMultiplier) requires \(note). Confirm this rate’s specific terms only if they apply.", comment: "First value is a rate such as 3x or 5%; second is the issuer's condition text"))
                     continue
                 }
-                result.context.append("Rate terms: \(note).")
+                result.context.append(String(localized: "Rate terms: \(note)."))
             }
             result.options.append(RewardOption(multiplier: reward.multiplier, isPercentage: reward.isPercentage,
-                                        reason: "\(reward.displayMultiplier) on \(reward.category.displayName)", cap: RewardCapRule.fixed(reward)))
+                                        reason: String(localized: "\(reward.displayMultiplier) on \(reward.category.displayName)", comment: "Reward rate on a spending category, e.g. 4x on Dining"), cap: RewardCapRule.fixed(reward)))
         }
         var needsActivation = false
         if let rotating = card.rotatingCategory(asOf: date), category.isCovered(by: rotating.categories) {
             needsActivation = rotating.activationRequired && !userCard.hasActivatedRotating(quarter: rotating.quarter, year: rotating.year)
             if needsActivation {
-                result.context.append("Q\(rotating.quarter) \(rotating.year) bonus needs issuer activation. Base or other eligible rewards apply until you confirm it.")
+                result.context.append(String(localized: "Q\(rotating.quarter) \(rotating.year) bonus needs issuer activation. Base or other eligible rewards apply until you confirm it."))
             } else {
                 result.options.append(RewardOption(multiplier: rotating.multiplier, isPercentage: rotating.isPercentage,
-                                            reason: "\(rotating.displayMultiplier) Q\(rotating.quarter) \(rotating.year) rotating category",
+                                            reason: String(localized: "\(rotating.displayMultiplier) Q\(rotating.quarter) \(rotating.year) rotating category", comment: "Rate, quarter number and year, e.g. 5% Q3 2026 rotating category"),
                                             cap: RewardCapRule.rotating(rotating), isRotating: true))
             }
         } else if card.rotatingCategories?.contains(where: { category.isCovered(by: $0.categories) }) == true {
-            result.context.append("No matching rotating bonus published for this quarter. Older schedules are not applied.")
+            result.context.append(String(localized: "No matching rotating bonus published for this quarter. Older schedules are not applied."))
         }
         if let config = card.selectableConfig, category.isCovered(by: config.availableCategories) {
             let selected = (userCard.selectedCategories ?? []).filter(config.availableCategories.contains)
             if category.isCovered(by: selected) {
                 result.options.append(RewardOption(multiplier: config.multiplier, isPercentage: config.isPercentage,
-                                            reason: "\(config.multiplier.formatted())\(config.isPercentage ? "%" : "x") selected category",
+                                            reason: String(localized: "\(config.multiplier.formatted() + (config.isPercentage ? "%" : "x")) selected category", comment: "Rate such as 3% or 2x, then: selected category"),
                                             cap: RewardCapRule.selectable(config, userCard: userCard), isSelectable: true))
-                result.context.append("Uses your saved category choice. Confirm the same choice and effective date with the issuer.")
+                result.context.append(String(localized: "Uses your saved category choice. Confirm the same choice and effective date with the issuer."))
             } else {
-                result.context.append("\(category.displayName) is not selected. Your saved issuer category choice is required for the selectable bonus.")
+                result.context.append(String(localized: "\(category.displayName) is not selected. Your saved issuer category choice is required for the selectable bonus."))
             }
         }
         result.needsActivation = needsActivation

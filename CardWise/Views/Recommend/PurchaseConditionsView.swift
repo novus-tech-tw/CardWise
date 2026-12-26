@@ -37,7 +37,7 @@ struct PurchaseConditionsView: View {
                         }
                     )) {
                         VStack(alignment: .leading, spacing: 4) {
-                            Text("\(term.card) · \(term.rate)").font(.subheadline)
+                            Text(verbatim: "\(term.card) · \(term.rate)").font(.subheadline)
                             Text(term.note).font(.caption).foregroundStyle(.secondary)
                         }
                     }

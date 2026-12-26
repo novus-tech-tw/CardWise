@@ -91,7 +91,7 @@ struct CategoryPieChart: View {
                                 .foregroundStyle(Theme.textSecondary)
                                 .lineLimit(1)
                             Spacer()
-                            Text("$\(Int(item.amount))")
+                            Text(verbatim: "$\(Int(item.amount))")
                                 .font(.app(.caption))
                                 .foregroundStyle(Theme.textSecondary)
                         }
@@ -153,7 +153,7 @@ struct MonthlyTrendChart: View {
                         AxisGridLine().foregroundStyle(Theme.separator)
                         AxisValueLabel {
                             if let amount = value.as(Double.self) {
-                                Text("$\(Int(amount))")
+                                Text(verbatim: "$\(Int(amount))")
                                     .font(.app(.caption2))
                                     .foregroundStyle(Theme.textSecondary)
                             }
@@ -163,7 +163,7 @@ struct MonthlyTrendChart: View {
                         AxisValueLabel {
                             if let scaled = value.as(Double.self), maxSpending > 0 {
                                 let reward = scaled / maxSpending * maxRewards
-                                Text("$\(String(format: "%.0f", reward))")
+                                Text(verbatim: "$\(String(format: "%.0f", reward))")
                                     .font(.app(.caption2))
                                     .foregroundStyle(Theme.success)
                             }
@@ -276,7 +276,7 @@ struct RewardsEfficiencyChart: View {
                 Gauge(value: efficiency, in: 0...100) {
                     Text("Efficiency")
                 } currentValueLabel: {
-                    Text("\(Int(efficiency))%")
+                    Text(verbatim: "\(Int(efficiency))%")
                         .font(.app(.title2, weight: .bold))
                 }
                 .gaugeStyle(.accessoryCircular)
@@ -290,7 +290,7 @@ struct RewardsEfficiencyChart: View {
                         Text("Earned")
                             .foregroundStyle(Theme.textSecondary)
                         Spacer()
-                        Text("$\(String(format: "%.2f", earned))")
+                        Text(verbatim: "$\(String(format: "%.2f", earned))")
                             .fontWeight(.medium)
                             .foregroundStyle(Theme.textPrimary)
                     }
@@ -301,7 +301,7 @@ struct RewardsEfficiencyChart: View {
                         Text("Missed")
                             .foregroundStyle(Theme.textSecondary)
                         Spacer()
-                        Text("$\(String(format: "%.2f", missed))")
+                        Text(verbatim: "$\(String(format: "%.2f", missed))")
                             .fontWeight(.medium)
                             .foregroundStyle(Theme.textPrimary)
                     }
@@ -363,12 +363,12 @@ struct EnhancedAnalyticsView: View {
                     // Summary cards
                     HStack(spacing: 12) {
                         SummaryCard(
-                            title: "Total Spent",
+                            title: String(localized: "Total Spent"),
                             value: "$\(Int(spendingViewModel.totalSpending))",
                             color: Theme.accent
                         )
                         SummaryCard(
-                            title: "Rewards",
+                            title: String(localized: "Rewards"),
                             value: "$\(String(format: "%.2f", spendingViewModel.totalRewardsEarned))",
                             color: Theme.success
                         )

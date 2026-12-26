@@ -14,7 +14,12 @@ struct PrivacyPolicyView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
                     Group {
-                        Text("Last Updated: 2026-12-08")
+                        Text("Last Updated: \(String("2026-12-08"))")
+                            .font(.app(.caption))
+                            .foregroundStyle(Theme.textSecondary)
+
+                        // The legal text below is intentionally not translated.
+                        Text("This document is available in English only.")
                             .font(.app(.caption))
                             .foregroundStyle(Theme.textSecondary)
 
@@ -153,7 +158,12 @@ struct TermsOfServiceView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
                     Group {
-                        Text("Last Updated: 2026-05-31")
+                        Text("Last Updated: \(String("2026-05-31"))")
+                            .font(.app(.caption))
+                            .foregroundStyle(Theme.textSecondary)
+
+                        // The legal text below is intentionally not translated.
+                        Text("This document is available in English only.")
                             .font(.app(.caption))
                             .foregroundStyle(Theme.textSecondary)
 
