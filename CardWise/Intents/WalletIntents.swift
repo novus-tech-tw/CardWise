@@ -5,22 +5,22 @@ import Foundation
 /// unit-tested; the intents only load the saved wallet and format the answer.
 enum WalletShortcutMessages {
     static func unusedCredits(_ credits: [CardViewModel.UnusedCredit], limit: Int = 5) -> String {
-        guard !credits.isEmpty else { return "No statement credits left to use this period." }
+        guard !credits.isEmpty else { return String(localized: "No statement credits left to use this period.") }
         let total = credits.reduce(0) { $0 + $1.remaining }
         let lines = credits.prefix(limit).map { credit in
-            "\(credit.cardName): \(credit.remaining.formatted(.currency(code: "USD"))) \(credit.credit.description), resets " +
-                credit.resetDate.formatted(date: .abbreviated, time: .omitted)
+            String(localized: "\(credit.cardName): \(credit.remaining.formatted(.currency(code: "USD"))) \(credit.credit.description), resets \(credit.resetDate.formatted(date: .abbreviated, time: .omitted))",
+                   comment: "Siri answer: card name, amount left, credit name, reset date")
         }
-        let more = credits.count > limit ? " Plus \(credits.count - limit) more in CardWise." : ""
-        return "\(total.formatted(.currency(code: "USD"))) in credits left. " + lines.joined(separator: ". ") + "." + more
+        let more = credits.count > limit ? " " + String(localized: "Plus \(credits.count - limit) more in CardWise.") : ""
+        return String(localized: "\(total.formatted(.currency(code: "USD"))) in credits left.") + " " + lines.joined(separator: ". ") + "." + more
     }
 
     static func upcomingActions(_ actions: [UpcomingAction], limit: Int = 5) -> String {
-        guard !actions.isEmpty else { return "Nothing needs attention in the next 30 days." }
+        guard !actions.isEmpty else { return String(localized: "Nothing needs attention in the next 30 days.") }
         let lines = actions.prefix(limit).map { action in
             "\(action.cardName): \(action.title), \(action.displayDate.formatted(date: .abbreviated, time: .omitted))"
         }
-        let more = actions.count > limit ? " Plus \(actions.count - limit) more in CardWise." : ""
+        let more = actions.count > limit ? " " + String(localized: "Plus \(actions.count - limit) more in CardWise.") : ""
         return lines.joined(separator: ". ") + "." + more
     }
 
@@ -29,13 +29,14 @@ enum WalletShortcutMessages {
             guard let card = catalog.first(where: { $0.id == wallet.cardId }),
                   let rotating = card.rotatingCategory(asOf: now) else { return nil }
             let categories = ListFormatter.localizedString(byJoining: rotating.categories.map(\.displayName))
-            var line = "\(wallet.nickname ?? card.name): \(rotating.displayMultiplier) on \(categories) in Q\(rotating.quarter)"
+            var line = String(localized: "\(wallet.nickname ?? card.name): \(rotating.displayMultiplier) on \(categories) in Q\(rotating.quarter)",
+                              comment: "Siri answer: card name, rate such as 5%, category list, quarter number")
             if rotating.activationRequired && !wallet.hasActivatedRotating(quarter: rotating.quarter, year: rotating.year) {
-                line += " (activation not confirmed)"
+                line += " " + String(localized: "(activation not confirmed)")
             }
             return line
         }
-        guard !lines.isEmpty else { return "None of your cards has a rotating bonus this quarter." }
+        guard !lines.isEmpty else { return String(localized: "None of your cards has a rotating bonus this quarter.") }
         return lines.joined(separator: ". ") + "."
     }
 }
@@ -119,8 +120,8 @@ struct StartShoppingModeIntent: AppIntent {
         do {
             try await ShoppingActivityController.start(purchase: purchase, recommendations: recommendations)
             RecentPurchaseStore.shared.save(purchase)
-            let best = recommendations.first.map { $0.userCard.nickname ?? $0.card.name } ?? "Your best card"
-            message = "Shopping mode on: use \(best) at \(merchant)."
+            let best = recommendations.first.map { $0.userCard.nickname ?? $0.card.name } ?? String(localized: "Your best card")
+            message = String(localized: "Shopping mode on: use \(best) at \(merchant).", comment: "Card name, then merchant name")
         } catch {
             message = error.localizedDescription
         }

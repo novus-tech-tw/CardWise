@@ -28,3 +28,19 @@ Manual run:
 - `make_appstore_shots.py` / `take_screenshots.sh` — App Store screenshot generation.
 
 These are run manually and ad hoc; they are not part of CI or the release flow.
+
+## Localization
+
+The app ships in 14 languages (`LANGUAGES` in `localization.py`, plus English). Text lives in
+String Catalogs: `CardWise/Resources/{Localizable,AppShortcuts,InfoPlist}.xcstrings` and
+`CardWiseWidget/Localizable.xcstrings`. Store listing copy is in `AppStore/store-listing.json`.
+
+| File | Purpose |
+|------|---------|
+| `sync_strings.sh` | Builds once, merges the strings the compiler extracted into the catalogs (`xcstringstool sync`), then runs the check. Run it after adding or changing user-visible text. |
+| `localization.py check` | Fails when a string lacks a language, a placeholder differs from the English, a key is stale, or the store listing breaks a length limit. `--stringsdata <DerivedData>` also compares the catalogs with a build. Runs in CI (`python-tests` via `tests/test_localization.py`, and after the build in `build-and-test`). |
+| `localization.py missing --out todo.json` | Dumps the strings that still need a translation. |
+| `localization.py apply file.json` | Merges `{catalog: {key: {lang: text}}}` into the catalogs, rejecting any text whose placeholders differ. |
+
+Mark a string that must not be translated (brand names, pure format strings) with
+`"shouldTranslate" : false` in the catalog; the check then skips it.

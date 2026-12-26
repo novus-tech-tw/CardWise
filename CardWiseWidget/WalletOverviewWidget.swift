@@ -11,8 +11,10 @@ struct WalletOverviewProvider: TimelineProvider {
     let content: WalletWidgetSectionKind
     func placeholder(in context: Context) -> WalletOverviewEntry {
         WalletOverviewEntry(date: Date(), section: WalletWidgetSection(
-            kind: .categories, title: "Best Cards by Category", emptyMessage: "",
-            rows: [WalletWidgetRow(id: "dining", title: "Dining", subtitle: "Rewards Card", value: "$4.00 est. on $100.00")]
+            kind: .categories, title: String(localized: "Best Cards by Category"), emptyMessage: "",
+            rows: [WalletWidgetRow(id: "dining", title: String(localized: "Dining"),
+                                   subtitle: String(localized: "Rewards Card", comment: "Placeholder card name in the widget gallery"), value: String(localized: "\(4.formatted(.currency(code: "USD"))) est. on \(100.formatted(.currency(code: "USD")))",
+                                                 comment: "Estimated reward on a purchase amount, e.g. $2.00 est. on $50.00"))]
         ), isStale: false)
     }
 
@@ -45,21 +47,21 @@ struct WalletOverviewWidget: Widget {
 
     private var title: String {
         switch content {
-        case .categories: return "Best Cards by Category"
-        case .offers: return "Saved Offers"
-        case .deadlines: return "Upcoming Deadlines"
-        case .credits: return "Unused Statement Credits"
-        case .summary: return "Wallet Summary"
+        case .categories: return String(localized: "Best Cards by Category")
+        case .offers: return String(localized: "Saved Offers")
+        case .deadlines: return String(localized: "Upcoming Deadlines")
+        case .credits: return String(localized: "Unused Statement Credits")
+        case .summary: return String(localized: "Wallet Summary")
         }
     }
 
     private var detail: String {
         switch content {
-        case .categories: return "Compare estimated rewards using your saved spending and point values. Favorite categories appear first."
-        case .offers: return "See current offers you entered from your issuers, ordered by expiry."
-        case .deadlines: return "See credit resets, offer expirations, quarterly activation checks and sign-up deadlines."
-        case .credits: return "See statement credits left this period using your recorded usage."
-        case .summary: return "See your saved card count and annual fees from the current catalog."
+        case .categories: return String(localized: "Compare estimated rewards using your saved spending and point values. Favorite categories appear first.")
+        case .offers: return String(localized: "See current offers you entered from your issuers, ordered by expiry.")
+        case .deadlines: return String(localized: "See credit resets, offer expirations, quarterly activation checks and sign-up deadlines.")
+        case .credits: return String(localized: "See statement credits left this period using your recorded usage.")
+        case .summary: return String(localized: "See your saved card count and annual fees from the current catalog.")
         }
     }
 
@@ -94,7 +96,7 @@ struct WalletOverviewView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(entry.section?.title ?? "Wallet Overview").font(.caption.weight(.semibold)).lineLimit(1)
+            Text(entry.section?.title ?? String(localized: "Wallet Overview")).font(.caption.weight(.semibold)).lineLimit(1)
             if entry.isStale || entry.section == nil {
                 Text("Open CardWise to refresh").font(.subheadline).widgetAccentable()
             } else if let section = entry.section {

@@ -5,11 +5,11 @@ enum RecommendationRanking: String, Codable, CaseIterable, Identifiable {
     case signupFirst, purchaseReward
 
     var id: String { rawValue }
-    var title: String { self == .signupFirst ? "Sign-up bonus first" : "Highest purchase reward" }
+    var title: String { self == .signupFirst ? String(localized: "Sign-up bonus first") : String(localized: "Highest purchase reward") }
     var explanation: String {
         self == .signupFirst
-            ? "Cards with an unfinished, unexpired sign-up goal come first. Purchase reward breaks ties; bonus value is not added to the estimate."
-            : "Cards are sorted by the estimated reward for this purchase. Sign-up goals are shown separately."
+            ? String(localized: "Cards with an unfinished, unexpired sign-up goal come first. Purchase reward breaks ties; bonus value is not added to the estimate.")
+            : String(localized: "Cards are sorted by the estimated reward for this purchase. Sign-up goals are shown separately.")
     }
 }
 

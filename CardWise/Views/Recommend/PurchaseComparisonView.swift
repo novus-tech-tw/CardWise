@@ -45,7 +45,8 @@ struct PurchaseComparisonView: View {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(row.recommendation.userCard.nickname ?? row.recommendation.card.name)
                             .font(.subheadline.weight(.semibold))
-                        Text("\((includeOffers ? row.combinedEstimate : row.recommendation.estimatedReward).formatted(.currency(code: "USD"))) estimated\(includeOffers ? " with offer" : " purchase reward")")
+                        Text(includeOffers ? "\(row.combinedEstimate.formatted(.currency(code: "USD"))) estimated with offer"
+                             : "\(row.recommendation.estimatedReward.formatted(.currency(code: "USD"))) estimated purchase reward")
                             .font(.caption).foregroundStyle(.secondary)
                     }
                 }
@@ -57,10 +58,10 @@ struct PurchaseComparisonView: View {
     }
 
     private func offerStatus(_ offer: MerchantOffer) -> String {
-        if !offer.isActivated { return "Saved · issuer activation not confirmed" }
+        if !offer.isActivated { return String(localized: "Saved · issuer activation not confirmed") }
         if amount < offer.minimumSpend {
-            return "Activation confirmed by you · needs \((offer.minimumSpend - amount).formatted(.currency(code: "USD"))) more spending"
+            return String(localized: "Activation confirmed by you · needs \((offer.minimumSpend - amount).formatted(.currency(code: "USD"))) more spending")
         }
-        return "Activation confirmed by you · \((offer.estimatedSavings(for: amount) ?? 0).formatted(.currency(code: "USD"))) potential savings"
+        return String(localized: "Activation confirmed by you · \((offer.estimatedSavings(for: amount) ?? 0).formatted(.currency(code: "USD"))) potential savings")
     }
 }

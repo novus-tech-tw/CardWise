@@ -65,8 +65,8 @@ final class BenefitReminderScheduler {
             for reminder in reminders {
                 guard !Task.isCancelled else { return }
                 let content = UNMutableNotificationContent()
-                content.title = "Use your credit before it resets"
-                content.body = "\(reminder.cardName): \(reminder.remaining.formatted(.currency(code: "USD"))) left for \(reminder.creditName)."
+                content.title = String(localized: "Use your credit before it resets")
+                content.body = String(localized: "\(reminder.cardName): \(reminder.remaining.formatted(.currency(code: "USD"))) left for \(reminder.creditName).", comment: "Notification body: card name, amount left, credit name")
                 content.sound = .default
                 let trigger = UNCalendarNotificationTrigger(
                     dateMatching: Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: reminder.date), repeats: false

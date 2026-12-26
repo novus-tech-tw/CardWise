@@ -68,9 +68,9 @@ struct MerchantOfferRow: View {
     }
 
     private var status: String {
-        if offer.redeemedAt != nil { return "Used · savings recorded by you" }
-        if offer.expiresAt <= Date() { return "Expired" }
-        return offer.isActivated ? "Activation confirmed by you" : "Activation not confirmed"
+        if offer.redeemedAt != nil { return String(localized: "Used · savings recorded by you") }
+        if offer.expiresAt <= Date() { return String(localized: "Expired", comment: "Offer status filter") }
+        return offer.isActivated ? String(localized: "Activation confirmed by you") : String(localized: "Activation not confirmed")
     }
 }
 
@@ -135,16 +135,16 @@ struct MerchantOfferEditor: View {
                     Picker("Reward Type", selection: $kind) {
                         ForEach(MerchantOffer.RewardKind.allCases, id: \.self) { Text($0.title).tag($0) }
                     }
-                    numberField("Minimum Purchase ($)", text: $minimum)
-                    numberField(kind == .cash ? "Cash Back ($)" : "Percent Back", text: $reward)
-                    numberField("Maximum Reward ($, Optional)", text: $maximum)
+                    numberField(String(localized: "Minimum Purchase ($)"), text: $minimum)
+                    numberField(kind == .cash ? String(localized: "Cash Back ($)") : String(localized: "Percent Back"), text: $reward)
+                    numberField(String(localized: "Maximum Reward ($, Optional)"), text: $maximum)
                     DatePicker("Last Eligible Day", selection: $finalDay, displayedComponents: .date)
                 }
                 Section {
                     Toggle("I activated this offer with my issuer", isOn: $activated)
                     Toggle("I received the offer savings", isOn: $used)
                     if used {
-                        numberField("Savings Received ($)", text: $received)
+                        numberField(String(localized: "Savings Received ($)"), text: $received)
                         DatePicker("Savings Received On", selection: $receivedDate, in: ...Date(), displayedComponents: .date)
                     }
                 } footer: {
@@ -203,7 +203,7 @@ struct MatchingMerchantOffers: View {
                     } label: {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(offer.title)
-                            Text(wallet.nickname ?? cardViewModel.getCard(for: wallet)?.name ?? "Card")
+                            Text(wallet.nickname ?? cardViewModel.getCard(for: wallet)?.name ?? String(localized: "Card", comment: "Fallback name for a credit card whose catalog entry is missing"))
                                 .font(.caption)
                             if let savings = offer.estimatedSavings(for: amount) {
                                 Text("Estimated offer savings: \(savings.formatted(.currency(code: "USD")))")

@@ -42,7 +42,7 @@ struct RecommendationSettingsView: View {
                 }
                 if preferences.settings.widgetSource == .recent {
                     if let purchase = recent.purchase {
-                        Text("\(purchase.merchant.isEmpty ? purchase.category.displayName : purchase.merchant) · \(purchase.amount.formatted(.currency(code: "USD")))")
+                        Text(verbatim: "\(purchase.merchant.isEmpty ? purchase.category.displayName : purchase.merchant) · \(purchase.amount.formatted(.currency(code: "USD")))")
                         Button("Forget last checked purchase", role: .destructive) { recent.reset() }
                     } else {
                         Text("Check a purchase on Recommend first. Until then, widgets use your custom purchase below.")
@@ -77,14 +77,17 @@ struct RecommendationSettingsView: View {
                     ))
                 }
                 LabeledContent("Category used", value: widgetPurchase.category.displayName)
-                Text("\(widgetPurchase.merchant.isEmpty ? widgetPurchase.category.displayName : widgetPurchase.merchant) · \(widgetPurchase.amount.formatted(.currency(code: "USD")))")
+                Text(verbatim: "\(widgetPurchase.merchant.isEmpty ? widgetPurchase.category.displayName : widgetPurchase.merchant) · \(widgetPurchase.amount.formatted(.currency(code: "USD")))")
                     .font(.caption).foregroundStyle(.secondary)
             } header: {
                 Text("Home and Lock Screen widgets")
             } footer: {
-                Text("Choose a custom purchase, your last checked purchase, or a favorite. Saved merchant categories apply. " +
-                     "Widgets use current recorded spending and ranking settings. Tap a widget to check the purchase again; " +
-                     "confirm special rate terms in the app. Saved estimates expire and need CardWise to refresh.")
+                // One literal (line continuation, not `+`) so the text is a localizable key.
+                Text("""
+                    Choose a custom purchase, your last checked purchase, or a favorite. Saved merchant categories apply. \
+                    Widgets use current recorded spending and ranking settings. Tap a widget to check the purchase again; \
+                    confirm special rate terms in the app. Saved estimates expire and need CardWise to refresh.
+                    """)
             }
             Section {
                 Button("Reset Recommendation Settings", role: .destructive) { preferences.reset() }
@@ -119,7 +122,7 @@ private struct PointValueRow: View {
         VStack(alignment: .leading, spacing: 4) {
             Text(name)
             HStack {
-                TextField("1", text: $text)
+                TextField(String("1"), text: $text)
                     .keyboardType(.decimalPad)
                     .focused($focused)
                     .onChange(of: focused) { _, isFocused in
@@ -168,7 +171,7 @@ private struct WidgetAmountField: View {
             HStack {
                 Text("Purchase amount ($)")
                 Spacer()
-                TextField("100", text: $text)
+                TextField(String("100"), text: $text)
                     .focused($focused)
                     .keyboardType(.decimalPad)
                     .multilineTextAlignment(.trailing)

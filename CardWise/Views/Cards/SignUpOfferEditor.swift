@@ -14,8 +14,17 @@ struct SignUpOfferEditor: View {
         guard let amount = Double(rewardAmount), amount.isFinite, amount > 0, amount <= 1_000_000_000,
               let spend = Double(spendRequirement), spend.isFinite, spend > 0, spend <= 1_000_000_000,
               let days = Int(timeframe), (1...730).contains(days) else { return nil }
+        let reward = amount.formatted()
+        let spending = spend.formatted(.currency(code: "USD"))
+        // One full sentence per reward type so each can be translated as a whole.
+        let description: String
+        switch rewardType {
+        case .cashback: description = String(localized: "Your offer: \(reward) dollars after \(spending) in \(days) days")
+        case .points: description = String(localized: "Your offer: \(reward) points after \(spending) in \(days) days")
+        case .miles: description = String(localized: "Your offer: \(reward) miles after \(spending) in \(days) days")
+        }
         return SignUpBonus(bonusAmount: amount, bonusType: rewardType, spendRequirement: spend, timeframeDays: days,
-                           description: "Your offer: \(amount.formatted()) \(rewardType == .cashback ? "dollars" : rewardType.rawValue) after \(spend.formatted(.currency(code: "USD"))) in \(days) days")
+                           description: description)
     }
 
     var body: some View {

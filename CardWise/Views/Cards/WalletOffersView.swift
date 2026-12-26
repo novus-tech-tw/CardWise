@@ -20,7 +20,7 @@ struct WalletOffersView: View {
             List {
                 Section {
                     Picker("Status", selection: $scope) {
-                        ForEach(WalletOfferScope.allCases) { Text($0.rawValue).tag($0) }
+                        ForEach(WalletOfferScope.allCases) { Text($0.localizedTitle).tag($0) }
                     }
                     .accessibilityIdentifier("offer-status-filter")
                     Picker("Card", selection: $walletID) {
@@ -33,7 +33,7 @@ struct WalletOffersView: View {
                 }
                 Section {
                     if visible.isEmpty {
-                        Text(query.isEmpty ? "No \(scope.rawValue.lowercased()) offers for these cards." : "No offers match your search.")
+                        Text(query.isEmpty ? scope.emptyMessage : String(localized: "No offers match your search."))
                             .foregroundStyle(.secondary)
                     }
                     ForEach(visible) { match in
@@ -46,7 +46,7 @@ struct WalletOffersView: View {
                             .accessibilityIdentifier(match.id)
                     }
                 } header: {
-                    Text("\(visible.count) \(scope.rawValue.lowercased()) \(visible.count == 1 ? "offer" : "offers")")
+                    Text(scope.countHeader(visible.count))
                 } footer: {
                     Text("Current offers exclude used, expired and archived entries. Activation and savings are confirmed by you; check issuer terms before purchasing.")
                 }
@@ -81,6 +81,37 @@ struct WalletOffersView: View {
     }
 
     private func cardName(_ wallet: UserCard) -> String {
-        wallet.nickname ?? cardViewModel.getCard(for: wallet)?.name ?? "Saved card"
+        wallet.nickname ?? cardViewModel.getCard(for: wallet)?.name ?? String(localized: "Saved card")
+    }
+}
+
+// Whole phrases per status (raw values stay as identifiers) so translations do not
+// have to assemble a sentence from an English adjective.
+private extension WalletOfferScope {
+    var localizedTitle: String {
+        switch self {
+        case .current: return String(localized: "Current", comment: "Offer status filter: offers that can still be used")
+        case .used: return String(localized: "Used", comment: "Offer status filter: offers already redeemed")
+        case .expired: return String(localized: "Expired", comment: "Offer status filter")
+        case .archived: return String(localized: "Archived", comment: "Offer status filter")
+        }
+    }
+
+    var emptyMessage: String {
+        switch self {
+        case .current: return String(localized: "No current offers for these cards.")
+        case .used: return String(localized: "No used offers for these cards.")
+        case .expired: return String(localized: "No expired offers for these cards.")
+        case .archived: return String(localized: "No archived offers for these cards.")
+        }
+    }
+
+    func countHeader(_ count: Int) -> String {
+        switch self {
+        case .current: return count == 1 ? String(localized: "1 current offer") : String(localized: "\(count) current offers")
+        case .used: return count == 1 ? String(localized: "1 used offer") : String(localized: "\(count) used offers")
+        case .expired: return count == 1 ? String(localized: "1 expired offer") : String(localized: "\(count) expired offers")
+        case .archived: return count == 1 ? String(localized: "1 archived offer") : String(localized: "\(count) archived offers")
+        }
     }
 }

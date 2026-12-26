@@ -73,7 +73,7 @@ struct ShoppingLockScreenView: View {
             Spacer(minLength: 4)
             VStack(alignment: .trailing, spacing: 2) {
                 Text(state.rewardRate).font(.title2.bold())
-                Text("≈ \(state.estimatedReward)").font(.caption2).foregroundStyle(.secondary)
+                Text(verbatim: "≈ \(state.estimatedReward)").font(.caption2).foregroundStyle(.secondary)
             }
             Button(intent: EndShoppingModeIntent()) {
                 Image(systemName: "xmark.circle.fill").font(.title3)

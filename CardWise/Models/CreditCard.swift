@@ -27,9 +27,9 @@ enum RewardType: String, Codable, CaseIterable {
 
     var displayName: String {
         switch self {
-        case .cashback: return "Cash Back"
-        case .points: return "Points"
-        case .miles: return "Miles"
+        case .cashback: return String(localized: "Cash Back")
+        case .points: return String(localized: "Points")
+        case .miles: return String(localized: "Miles")
         }
     }
 }
@@ -39,10 +39,10 @@ enum CreditCadence: String, Codable, CaseIterable {
 
     var displayName: String {
         switch self {
-        case .monthly: return "month"
-        case .quarterly: return "quarter"
-        case .semiannual: return "6 months"
-        case .annual: return "year"
+        case .monthly: return String(localized: "month", comment: "Statement credit period, lowercase noun")
+        case .quarterly: return String(localized: "quarter", comment: "Statement credit period, lowercase noun")
+        case .semiannual: return String(localized: "6 months", comment: "Statement credit period, lowercase noun")
+        case .annual: return String(localized: "year", comment: "Statement credit period, lowercase noun")
         }
     }
 
@@ -139,9 +139,9 @@ struct SignUpBonus: Codable, Equatable {
         case .cashback:
             return "$\(Int(bonusAmount))"
         case .points:
-            return "\(Int(bonusAmount).formatted()) points"
+            return String(localized: "\(Int(bonusAmount).formatted()) points", comment: "Sign-up bonus amount in reward points, e.g. 60,000 points")
         case .miles:
-            return "\(Int(bonusAmount).formatted()) miles"
+            return String(localized: "\(Int(bonusAmount).formatted()) miles", comment: "Sign-up bonus amount in airline miles, e.g. 60,000 miles")
         }
     }
 }

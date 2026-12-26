@@ -15,9 +15,9 @@ struct HomeView: View {
     var greeting: String {
         let hour = Calendar.current.component(.hour, from: Date())
         switch hour {
-        case 0..<12: return "Good morning"
-        case 12..<17: return "Good afternoon"
-        default: return "Good evening"
+        case 0..<12: return String(localized: "Good morning")
+        case 12..<17: return String(localized: "Good afternoon")
+        default: return String(localized: "Good evening")
         }
     }
 
@@ -38,7 +38,7 @@ struct HomeView: View {
 
                     // Quick Search Bar
                     SearchBarButton(
-                        placeholder: "What are you buying?",
+                        placeholder: String(localized: "What are you buying?"),
                         text: searchText
                     ) {
                         showingQuickRecommend = true
@@ -91,7 +91,7 @@ struct HomeView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .principal) {
-                    Text("").font(.app(.headline, weight: .semibold))
+                    Text(verbatim: "").font(.app(.headline, weight: .semibold))
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Menu {
@@ -193,8 +193,8 @@ struct CreditUtilizationCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             CollapsibleHeader(
-                title: "Credit Line Usage",
-                subtitle: cardViewModel.totalCreditUtilization.map { String(format: "%.0f%% total", $0) },
+                title: String(localized: "Credit Line Usage"),
+                subtitle: cardViewModel.totalCreditUtilization.map { String(localized: "\($0, specifier: "%.0f")% total", comment: "Total credit utilization percentage") },
                 subtitleColor: cardViewModel.totalCreditUtilization.map { Theme.utilizationColor($0) } ?? Theme.textSecondary,
                 isExpanded: $isExpanded
             )
@@ -243,7 +243,7 @@ struct UtilizationRow: View {
                 Spacer()
 
                 if let balance = userCard.currentBalance, let limit = userCard.creditLimit {
-                    Text("$\(Int(balance)) / $\(Int(limit))")
+                    Text(verbatim: "$\(Int(balance)) / $\(Int(limit))")
                         .font(.app(.caption))
                         .foregroundStyle(Theme.textSecondary)
                 }
@@ -272,9 +272,9 @@ struct SpendingCapsCard: View {
     var summaryText: String {
         let nearCap = caps.filter { $0.isNearCap || $0.isAtCap }.count
         if nearCap > 0 {
-            return "\(nearCap) near limit"
+            return String(localized: "\(nearCap) near limit", comment: "Number of spending caps close to their limit")
         }
-        return "\(caps.count) tracked"
+        return String(localized: "\(caps.count) tracked", comment: "Number of spending caps being tracked")
     }
 
     var summaryColor: Color {
@@ -284,7 +284,7 @@ struct SpendingCapsCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             CollapsibleHeader(
-                title: "Spending Caps",
+                title: String(localized: "Spending Caps"),
                 subtitle: summaryText,
                 subtitleColor: summaryColor,
                 isExpanded: $isExpanded
@@ -360,8 +360,8 @@ struct CreditsToUseCard: View {
         let items = cardViewModel.unusedCreditsThisPeriod
         return VStack(alignment: .leading, spacing: 12) {
             CollapsibleHeader(
-                title: "Credits to Use",
-                subtitle: "$\(Int(cardViewModel.totalUnusedCredits)) available",
+                title: String(localized: "Credits to Use"),
+                subtitle: String(localized: "$\(Int(cardViewModel.totalUnusedCredits)) available", comment: "Dollar amount of unused statement credits"),
                 subtitleColor: Theme.success,
                 isExpanded: $isExpanded
             )
@@ -384,7 +384,7 @@ struct CreditsToUseCard: View {
                             selectedUserCard = cardViewModel.getUserCard(byCardId: item.cardID)
                         }
                         .font(.caption)
-                        .accessibilityLabel("Update \(item.credit.description) for \(item.cardName)")
+                        .accessibilityLabel(Text("Update \(item.credit.description) for \(item.cardName)", comment: "Statement credit name, then card name"))
                     }
                 }
             }
@@ -407,20 +407,20 @@ struct MonthlySummaryCard: View {
 
     var body: some View {
         HeroStatCard(
-            title: "This Month",
+            title: String(localized: "This Month"),
             columns: [
                 (
-                    title: "Spent",
+                    title: String(localized: "Spent", comment: "Column title: amount spent this month"),
                     value: formatCurrency(thisMonthSpendings.reduce(0) { $0 + $1.amount }),
                     tint: .white
                 ),
                 (
-                    title: "Rewards",
+                    title: String(localized: "Rewards"),
                     value: formatCurrency(thisMonthSpendings.reduce(0) { $0 + $1.rewardEarned }),
                     tint: Color(rgb: 0xBBF7D0)
                 ),
                 (
-                    title: "Missed",
+                    title: String(localized: "Missed", comment: "Column title: rewards the user missed this month"),
                     value: formatCurrency(thisMonthSpendings.compactMap { $0.missedReward }.reduce(0, +)),
                     tint: Color(rgb: 0xFECDD3)
                 )
@@ -450,13 +450,13 @@ struct RecentTransactionsCard: View {
 
     var summaryText: String {
         let count = spendingViewModel.spendings.count
-        return "\(count) total"
+        return String(localized: "\(count) total", comment: "Total number of transactions")
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             CollapsibleHeader(
-                title: "Recent Transactions",
+                title: String(localized: "Recent Transactions"),
                 subtitle: summaryText,
                 isExpanded: $isExpanded
             )
@@ -482,7 +482,7 @@ struct RecentTransactionsCard: View {
                         VStack(alignment: .trailing, spacing: 2) {
                             Text(spending.formattedAmount)
                                 .font(.app(.subheadline))
-                            Text("+\(spending.formattedReward)")
+                            Text(verbatim: "+\(spending.formattedReward)")
                                 .font(.app(.caption2))
                                 .foregroundStyle(Theme.success)
                         }
@@ -561,7 +561,7 @@ struct QuickRecommendSheet: View {
                 VStack(spacing: 12) {
                     VStack(alignment: .leading, spacing: 0) {
                         AppSearchField(
-                            placeholder: "Store name (e.g., Costco, Starbucks)",
+                            placeholder: String(localized: "Store name (e.g., Costco, Starbucks)"),
                             text: $searchText,
                             focused: $isSearchFocused
                         )
@@ -599,7 +599,7 @@ struct QuickRecommendSheet: View {
                                                 .font(.app(.body))
                                                 .foregroundStyle(Theme.textPrimary)
                                             if let category = item.spendingCategory {
-                                                Text("(\(category.displayName))")
+                                                Text(verbatim: "(\(category.displayName))")
                                                     .font(.app(.caption))
                                                     .foregroundStyle(Theme.textSecondary)
                                             }
@@ -690,9 +690,9 @@ struct QuickRecommendSheet: View {
                             .font(.app(.body))
                             .foregroundStyle(Theme.textPrimary)
                         Spacer()
-                        Text("$")
+                        Text(verbatim: "$")
                             .foregroundStyle(Theme.textSecondary)
-                        TextField("100", text: $amount)
+                        TextField(String("100"), text: $amount)
                             .keyboardType(.decimalPad)
                             .multilineTextAlignment(.trailing)
                             .frame(width: 80)
@@ -710,14 +710,14 @@ struct QuickRecommendSheet: View {
                 if cardViewModel.userCards.isEmpty {
                     AppEmptyState(
                         icon: "creditcard",
-                        title: "No Cards",
-                        message: "Add cards to your wallet to get recommendations"
+                        title: String(localized: "No Cards"),
+                        message: String(localized: "Add cards to your wallet to get recommendations")
                     )
                 } else if recommendations.isEmpty {
                     AppEmptyState(
                         icon: "magnifyingglass",
-                        title: "No Match",
-                        message: "Enter a purchase amount greater than zero"
+                        title: String(localized: "No Match"),
+                        message: String(localized: "Enter a purchase amount greater than zero")
                     )
                 } else {
                     List {

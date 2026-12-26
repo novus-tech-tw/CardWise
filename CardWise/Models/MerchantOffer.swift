@@ -4,7 +4,7 @@ import Foundation
 struct MerchantOffer: Codable, Equatable, Identifiable {
     enum RewardKind: String, Codable, CaseIterable {
         case cash, percent
-        var title: String { self == .cash ? "Cash back" : "Percent back" }
+        var title: String { self == .cash ? String(localized: "Cash back") : String(localized: "Percent back") }
     }
 
     var id = UUID().uuidString
