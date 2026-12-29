@@ -274,12 +274,13 @@ struct RewardsEfficiencyChart: View {
             HStack(spacing: 20) {
                 // Gauge
                 Gauge(value: efficiency, in: 0...100) {
-                    Text("Efficiency")
+                    EmptyView()
                 } currentValueLabel: {
                     Text(verbatim: "\(Int(efficiency))%")
                         .font(.app(.title2, weight: .bold))
                 }
                 .gaugeStyle(.accessoryCircular)
+                .accessibilityLabel("Efficiency")
                 .tint(gaugeColor)
                 .scaleEffect(1.5)
                 .frame(width: 80, height: 80)

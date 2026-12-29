@@ -561,7 +561,7 @@ struct QuickRecommendSheet: View {
                 VStack(spacing: 12) {
                     VStack(alignment: .leading, spacing: 0) {
                         AppSearchField(
-                            placeholder: String(localized: "Store name (e.g., Costco, Starbucks)"),
+                            placeholder: String(localized: "Store name"),
                             text: $searchText,
                             focused: $isSearchFocused
                         )

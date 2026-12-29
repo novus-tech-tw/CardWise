@@ -37422,84 +37422,84 @@
         }
       }
     },
-    "Search merchant (e.g., Costco, Starbucks)" : {
+    "Search merchant" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ابحث عن تاجر (مثل Costco، Starbucks)"
+            "value" : "ابحث عن تاجر"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Buscar comercio (p. ej., Costco, Starbucks)"
+            "value" : "Buscar comercio"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cari merchant (mis. Costco, Starbucks)"
+            "value" : "Cari merchant"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "加盟店を検索（例: Costco、Starbucks）"
+            "value" : "加盟店を検索"
           }
         },
         "kk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Сатушыны іздеу (мысалы, Costco, Starbucks)"
+            "value" : "Сатушыны іздеу"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "가맹점 검색(예: Costco, Starbucks)"
+            "value" : "가맹점 검색"
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cari peniaga (cth. Costco, Starbucks)"
+            "value" : "Cari peniaga"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Поиск продавца (напр., Costco, Starbucks)"
+            "value" : "Поиск продавца"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ค้นหาร้านค้า (เช่น Costco, Starbucks)"
+            "value" : "ค้นหาร้านค้า"
           }
         },
         "uz" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sotuvchini qidirish (masalan, Costco, Starbucks)"
+            "value" : "Sotuvchini qidirish"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tìm người bán (ví dụ: Costco, Starbucks)"
+            "value" : "Tìm người bán"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "搜索商户（例如：Costco、Starbucks）"
+            "value" : "搜索商户"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "搜尋商家（例如：Costco、Starbucks）"
+            "value" : "搜尋商家"
           }
         }
       }
@@ -41280,88 +41280,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "商店名稱"
-          }
-        }
-      }
-    },
-    "Store name (e.g., Costco, Starbucks)" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اسم المتجر (مثل Costco، Starbucks)"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nombre de la tienda (p. ej., Costco, Starbucks)"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nama toko (mis. Costco, Starbucks)"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "店舗名（例: Costco、Starbucks）"
-          }
-        },
-        "kk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Дүкен атауы (мысалы, Costco, Starbucks)"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "매장 이름(예: Costco, Starbucks)"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nama kedai (cth. Costco, Starbucks)"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Название магазина (напр., Costco, Starbucks)"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ชื่อร้าน (เช่น Costco, Starbucks)"
-          }
-        },
-        "uz" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Doʻkon nomi (masalan, Costco, Starbucks)"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tên cửa hàng (ví dụ: Costco, Starbucks)"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "店铺名称（例如：Costco、Starbucks）"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "商店名稱（例如：Costco、Starbucks）"
           }
         }
       }

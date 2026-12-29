@@ -79,7 +79,7 @@ struct RecommendView: View {
                     // Merchant search with autocomplete
                     VStack(alignment: .leading, spacing: 0) {
                         AppSearchField(
-                            placeholder: String(localized: "Search merchant (e.g., Costco, Starbucks)"),
+                            placeholder: String(localized: "Search merchant"),
                             text: $searchText,
                             focused: $isSearchFocused
                         )
