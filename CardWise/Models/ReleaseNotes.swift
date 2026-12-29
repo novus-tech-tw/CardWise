@@ -11,6 +11,9 @@ struct ReleaseNote: Identifiable, Equatable {
 enum ReleaseNotes {
     static var all: [ReleaseNote] {
         [
+            ReleaseNote(version: "1.0.8", highlights: [
+                String(localized: "CardWise and its widgets now support 14 languages, including right-to-left layouts for Arabic.")
+            ]),
             ReleaseNote(version: "1.0.7", highlights: [
                 String(localized: "CardWise now sends anonymous usage data and crash reports to help us find and fix problems."),
                 String(localized: "Both are on by default. To turn them off, go to Settings → Privacy → Usage analytics and crash reports.")

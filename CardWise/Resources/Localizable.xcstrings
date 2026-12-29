@@ -3173,6 +3173,12 @@
             "value" : "البطاقات المضافة: %lld"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cards already added: %lld"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3337,6 +3343,12 @@
             "value" : "العروض المحفوظة الحالية: %lld. تعتمد الأهلية والتوفير على سجلاتك وشروط جهة الإصدار."
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Current saved offers: %lld. Eligibility and savings use your records and issuer terms."
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3419,6 +3431,12 @@
             "value" : "الأيام المتبقية: %lld"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Days left: %lld"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3499,6 +3517,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الأيام المتبقية: %lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Days remaining: %lld"
           }
         },
         "es" : {
@@ -11572,6 +11596,88 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已全面更新並修正資料庫中的卡片回饋資料。"
+          }
+        }
+      }
+    },
+    "CardWise and its widgets now support 14 languages, including right-to-left layouts for Arabic." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يدعم تطبيق CardWise وأدواته الآن 14 لغة، مع عرض الواجهة من اليمين إلى اليسار باللغة العربية."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CardWise y sus widgets ya están disponibles en 14 idiomas, con una interfaz de derecha a izquierda en árabe."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CardWise dan widgetnya kini mendukung 14 bahasa, termasuk tata letak dari kanan ke kiri untuk bahasa Arab."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CardWise とウィジェットが14言語に対応しました。アラビア語では右から左に表示されます。"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CardWise пен оның виджеттері енді 14 тілді қолдайды. Араб тілінде интерфейс оңнан солға қарай көрсетіледі."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이제 CardWise와 위젯에서 14개 언어를 지원합니다. 아랍어는 오른쪽에서 왼쪽으로 표시됩니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CardWise dan widgetnya kini menyokong 14 bahasa, termasuk susun atur dari kanan ke kiri untuk bahasa Arab."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CardWise и виджеты теперь доступны на 14 языках. Для арабского языка интерфейс отображается справа налево."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ตอนนี้ CardWise และวิดเจ็ตรองรับ 14 ภาษา รวมถึงการแสดงผลจากขวาไปซ้ายสำหรับภาษาอาหรับ"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CardWise va uning vidjetlari endi 14 tilni qoʻllab-quvvatlaydi. Arab tilida interfeys oʻngdan chapga koʻrsatiladi."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CardWise và các tiện ích hiện hỗ trợ 14 ngôn ngữ, bao gồm bố cục từ phải sang trái cho tiếng Ả Rập."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CardWise 和小组件现已支持 14 种语言，包括阿拉伯语从右到左的布局。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CardWise 和小工具現已支援 14 種語言，並支援阿拉伯文由右至左的版面。"
           }
         }
       }
@@ -32992,7 +33098,7 @@
         "kk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ұсыным"
+            "value" : "Ұсыныс"
           }
         },
         "ko" : {
@@ -38177,7 +38283,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Seting"
+            "value" : "Tetapan"
           }
         },
         "ru" : {
@@ -48260,13 +48366,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Your offer: %1$@ dollars after %2$@ in %3$lld days"
+            "value" : "USD: %1$@ · Required spending: %2$@ · Days: %3$lld"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tu oferta: %1$@ dólares tras gastar %2$@ en %3$lld días"
+            "value" : "USD: %1$@ · Gasto requerido: %2$@ · Días: %3$lld"
           }
         },
         "id" : {
@@ -48348,13 +48454,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Your offer: %1$@ miles after %2$@ in %3$lld days"
+            "value" : "Miles: %1$@ · Required spending: %2$@ · Days: %3$lld"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tu oferta: %1$@ millas tras gastar %2$@ en %3$lld días"
+            "value" : "Millas: %1$@ · Gasto requerido: %2$@ · Días: %3$lld"
           }
         },
         "id" : {
@@ -48436,13 +48542,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Your offer: %1$@ points after %2$@ in %3$lld days"
+            "value" : "Points: %1$@ · Required spending: %2$@ · Days: %3$lld"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tu oferta: %1$@ puntos tras gastar %2$@ en %3$lld días"
+            "value" : "Puntos: %1$@ · Gasto requerido: %2$@ · Días: %3$lld"
           }
         },
         "id" : {
