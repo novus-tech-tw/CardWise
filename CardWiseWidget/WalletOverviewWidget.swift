@@ -96,7 +96,10 @@ struct WalletOverviewView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(entry.section?.title ?? String(localized: "Wallet Overview")).font(.caption.weight(.semibold)).lineLimit(1)
+            Text(entry.section?.title ?? String(localized: "Wallet Overview"))
+                .font(.caption.weight(.semibold))
+                .lineLimit(family == .systemSmall ? 2 : 1)
+                .minimumScaleFactor(0.85)
             if entry.isStale || entry.section == nil {
                 Text("Open CardWise to refresh").font(.subheadline).widgetAccentable()
             } else if let section = entry.section {
@@ -110,8 +113,10 @@ struct WalletOverviewView: View {
                                     Text(row.title).font(.subheadline.weight(.semibold)).lineLimit(1)
                                     Text(family == .accessoryRectangular ? row.value : row.subtitle)
                                         .font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                                        .minimumScaleFactor(0.85)
                                     if family == .systemSmall {
-                                        Text(row.value).font(.caption).lineLimit(1)
+                                        // In some languages the estimated reward comes at the end.
+                                        Text(row.value).font(.caption).lineLimit(2).minimumScaleFactor(0.85)
                                     }
                                 }
                                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -122,7 +127,8 @@ struct WalletOverviewView: View {
                         }.buttonStyle(.plain)
                     }
                     if section.rows.count > rowLimit, family != .accessoryRectangular {
-                        Text("+\(section.rows.count - rowLimit) more in CardWise").font(.caption2).foregroundStyle(.secondary)
+                        Text("+\(section.rows.count - rowLimit) more in CardWise")
+                            .font(.caption2).foregroundStyle(.secondary).lineLimit(2).minimumScaleFactor(0.85)
                     }
                 }
             }
