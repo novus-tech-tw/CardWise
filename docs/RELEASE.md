@@ -33,7 +33,8 @@ You can also trigger a build by hand from **Actions → iOS Release (TestFlight)
    does not recognize. **replace_in_review** withdraws the same version from Waiting for
    Review first, to swap its build.
 4. Store listing copy, screenshots and age rating stay in App Store Connect
-   (`AppStore/AppStoreMetadata.md`); the workflow only touches What's New.
+   (`AppStore/AppStoreMetadata.md`, localized copy in `AppStore/store-listing.json`); the
+   workflow only touches What's New.
 
 The scripts live in `Scripts/asc/` (ported from the Orbit app) and are unit-tested in
 `Scripts/tests/` by the `python-tests` CI job. Regenerate the dependency lock with

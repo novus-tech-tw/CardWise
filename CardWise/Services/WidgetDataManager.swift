@@ -45,13 +45,13 @@ final class WidgetDataManager {
         let context = "\(merchant.isEmpty ? category.displayName : merchant) · \(purchase.amount.formatted(.currency(code: "USD")))"
         return WidgetPayload(
             topCategory: category.displayName, topCategoryIcon: category.icon,
-            bestCard: top.map { $0.userCard.nickname ?? $0.card.name } ?? "Add Cards",
+            bestCard: top.map { $0.userCard.nickname ?? $0.card.name } ?? String(localized: "Add Cards"),
             bestCardColor: top?.card.imageColor ?? "#808080", rewardRate: top?.displayReward ?? "–",
             rotatingCategories: rotating?.1.categories.map(\.displayName) ?? [], rotatingCard: rotating?.0,
             spendingThisMonth: monthlySpending.reduce(0) { $0 + $1.amount },
             rewardsThisMonth: monthlySpending.reduce(0) { $0 + $1.rewardEarned },
             purchaseContext: context,
-            explanation: top.map { "\($0.formattedEstimatedReward) est. · \(settings.ranking.title)" },
+            explanation: top.map { String(localized: "\($0.formattedEstimatedReward) est. · \(settings.ranking.title)", comment: "Estimated reward, then the ranking mode name") },
             generatedAt: date, validUntil: validUntil,
             purchaseMerchant: purchase.merchant, purchaseCategory: category.rawValue, purchaseAmount: purchase.amount,
             walletSections: WalletWidgetContent.sections(snapshot: ShortcutRecommendation.Snapshot(

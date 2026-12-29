@@ -19,7 +19,7 @@ struct MerchantCategoryPreferenceView: View {
                     Spacer()
                     Button("Remember") { store.save(category, for: merchant) }
                         .foregroundStyle(Theme.accent).frame(minHeight: 44)
-                        .accessibilityLabel("Remember \(category.displayName) for \(merchant)")
+                        .accessibilityLabel(Text("Remember \(category.displayName) for \(merchant)", comment: "Spending category, then merchant name"))
                 }
             }
             .font(.caption)

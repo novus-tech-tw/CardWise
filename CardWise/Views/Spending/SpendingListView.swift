@@ -17,8 +17,8 @@ struct SpendingListView: View {
                 if spendingViewModel.spendings.isEmpty {
                     AppEmptyState(
                         icon: "chart.bar",
-                        title: "No Spending Records",
-                        message: "Track your spending to analyze rewards"
+                        title: String(localized: "No Spending Records"),
+                        message: String(localized: "Track your spending to analyze rewards")
                     )
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     Spacer()
@@ -170,7 +170,7 @@ struct SpendingRow: View {
                     .monospacedDigit()
                     .foregroundStyle(Theme.textPrimary)
 
-                Text("+\(spending.formattedReward)")
+                Text(verbatim: "+\(spending.formattedReward)")
                     .font(.app(.caption))
                     .foregroundStyle(Theme.success)
             }
@@ -231,7 +231,7 @@ struct AddSpendingView: View {
                 Section { PurchaseConditionsView(category: effectiveCategory, conditions: $conditions) }
                 Section("Transaction") {
                     HStack {
-                        Text("$")
+                        Text(verbatim: "$")
                         TextField("Amount", text: $amount)
                             .keyboardType(.decimalPad)
                     }
@@ -247,7 +247,7 @@ struct AddSpendingView: View {
                             Label(effectiveCategory.displayName, systemImage: effectiveCategory.icon)
                                 .foregroundStyle(Theme.textSecondary)
                             if detectedCategory != nil {
-                                Text("(auto)")
+                                Text("(auto)", comment: "Shown next to a category that was detected automatically")
                                     .font(.app(.caption))
                                     .foregroundStyle(Theme.accent)
                             }

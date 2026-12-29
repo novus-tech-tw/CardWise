@@ -33,7 +33,7 @@ struct SettingsView: View {
                         Text("Cards in Database")
                             .foregroundStyle(Theme.textPrimary)
                         Spacer()
-                        Text("\(cardViewModel.allCards.count)")
+                        Text(verbatim: "\(cardViewModel.allCards.count)")
                             .foregroundStyle(Theme.textSecondary)
                     }
 
@@ -120,7 +120,7 @@ struct SettingsView: View {
                         Text("Cards in Wallet")
                             .foregroundStyle(Theme.textPrimary)
                         Spacer()
-                        Text("\(cardViewModel.userCards.count)")
+                        Text(verbatim: "\(cardViewModel.userCards.count)")
                             .foregroundStyle(Theme.textSecondary)
                     }
 
@@ -128,7 +128,7 @@ struct SettingsView: View {
                         Text("Spending Records")
                             .foregroundStyle(Theme.textPrimary)
                         Spacer()
-                        Text("\(spendingViewModel.spendings.count)")
+                        Text(verbatim: "\(spendingViewModel.spendings.count)")
                             .foregroundStyle(Theme.textSecondary)
                     }
 
@@ -273,7 +273,7 @@ struct SettingsView: View {
 
     // MARK: - Row helper: icon in accentSoft tile + label
     @ViewBuilder
-    private func settingsRow(icon: String, label: String) -> some View {
+    private func settingsRow(icon: String, label: LocalizedStringKey) -> some View {
         Label {
             Text(label)
                 .foregroundStyle(Theme.textPrimary)

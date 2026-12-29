@@ -36,16 +36,16 @@ struct SpendingCapProgress: Identifiable {
 
     var formattedProgress: String {
         guard let cap = cap else {
-            return "$\(Int(currentSpend)) / Unlimited"
+            return String(localized: "$\(Int(currentSpend)) / Unlimited")
         }
         return "$\(Int(currentSpend)) / $\(Int(cap))"
     }
 
     var formattedRemaining: String {
         guard let cap = cap else {
-            return "Unlimited"
+            return String(localized: "Unlimited")
         }
-        return "$\(Int(max(cap - currentSpend, 0))) remaining"
+        return String(localized: "$\(Int(max(cap - currentSpend, 0))) remaining")
     }
 }
 

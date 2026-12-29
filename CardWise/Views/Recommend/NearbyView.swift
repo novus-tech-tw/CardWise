@@ -61,10 +61,10 @@ struct NearbyView: View {
         case .idle, .locating, .searching:
             HStack { ProgressView(); Text("Finding places near you…").foregroundStyle(Theme.textSecondary) }
         case .needsPermission:
-            permissionRow(message: "CardWise uses your location only while you use this screen to find nearby stores. It is never saved or sent to us.",
+            permissionRow(message: String(localized: "CardWise uses your location only while you use this screen to find nearby stores. It is never saved or sent to us."),
                           action: "Allow Location") { searcher.search() }
         case .denied:
-            permissionRow(message: "Location access is off. Turn it on in Settings to see the best card for nearby places.",
+            permissionRow(message: String(localized: "Location access is off. Turn it on in Settings to see the best card for nearby places."),
                           action: "Open Settings") {
                 if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
             }
@@ -85,7 +85,7 @@ struct NearbyView: View {
         }
     }
 
-    private func permissionRow(message: String, action: String, perform: @escaping () -> Void) -> some View {
+    private func permissionRow(message: String, action: LocalizedStringKey, perform: @escaping () -> Void) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(message).font(.callout).foregroundStyle(Theme.textSecondary)
             Button(action, action: perform).buttonStyle(.borderedProminent)
@@ -109,7 +109,7 @@ struct NearbyView: View {
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(place.name).font(.app(.body, weight: .medium)).lineLimit(1)
-                Text("\(place.category.displayName)\(place.isSavedCategory ? " (saved)" : "") · \(place.formattedDistance)")
+                Text(verbatim: "\(place.isSavedCategory ? String(localized: "\(place.category.displayName) (saved)", comment: "Category name, marked as the user's saved choice") : place.category.displayName) · \(place.formattedDistance)")
                     .font(.app(.caption)).foregroundStyle(Theme.textSecondary)
             }
             Spacer()
@@ -148,7 +148,7 @@ struct NearbyView: View {
             do {
                 try await ShoppingActivityController.start(purchase: purchase, recommendations: recs)
                 RecentPurchaseStore.shared.save(purchase)
-                activityMessage = "\(recs.first.map { $0.userCard.nickname ?? $0.card.name } ?? "Your best card") is now on your Lock Screen."
+                activityMessage = String(localized: "\(recs.first.map { $0.userCard.nickname ?? $0.card.name } ?? String(localized: "Your best card")) is now on your Lock Screen.")
             } catch {
                 activityMessage = error.localizedDescription
             }

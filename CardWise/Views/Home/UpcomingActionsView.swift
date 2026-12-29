@@ -25,7 +25,7 @@ struct UpcomingActionsCard: View {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(item.title).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.textPrimary)
                             Text(item.cardName).font(.caption).foregroundStyle(.secondary)
-                            Text("\(item.detail) \(item.displayDate.formatted(date: .abbreviated, time: .omitted))")
+                            Text(verbatim: "\(item.detail) \(item.displayDate.formatted(date: .abbreviated, time: .omitted))")
                                 .font(.caption).foregroundStyle(.secondary)
                         }
                         .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)

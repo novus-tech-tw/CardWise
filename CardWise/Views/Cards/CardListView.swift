@@ -14,8 +14,8 @@ struct CardListView: View {
                         Spacer()
                         AppEmptyState(
                             icon: "creditcard",
-                            title: "No Cards Yet",
-                            message: "Add your credit cards to get started and find the best card for every purchase."
+                            title: String(localized: "No Cards Yet"),
+                            message: String(localized: "Add your credit cards to get started and find the best card for every purchase.")
                         )
                         Button("Add Your First Card") {
                             attemptAddCard()
@@ -325,7 +325,7 @@ struct AddCardView: View {
 
                         Section {
                             HStack {
-                                Text("$")
+                                Text(verbatim: "$")
                                 TextField("Credit Limit", text: $creditLimitText)
                                     .keyboardType(.numberPad)
                             }
@@ -386,7 +386,7 @@ struct CardSelectionRow: View {
                 Text(card.name)
                     .font(.app(.subheadline, weight: .medium))
                     .foregroundStyle(Theme.textPrimary)
-                Text("\(card.issuer) | \(card.annualFee == 0 ? "No AF" : "$\(Int(card.annualFee)) AF")")
+                Text(verbatim: "\(card.issuer) | \(card.annualFee == 0 ? String(localized: "No AF", comment: "Short for: no annual fee") : String(localized: "$\(Int(card.annualFee)) AF", comment: "Short for: annual fee of this many dollars"))")
                     .font(.app(.caption))
                     .foregroundStyle(Theme.textSecondary)
             }
@@ -435,8 +435,8 @@ struct CardDetailView: View {
                             if card.credits?.isEmpty == false {
                                 let net = card.netAnnualFee
                                 let netText = net < 0
-                                    ? "potential credits exceed fee by $\(Int(-net))/yr"
-                                    : "$\(Int(net))/yr after potential credits"
+                                    ? String(localized: "potential credits exceed fee by $\(Int(-net))/yr")
+                                    : String(localized: "$\(Int(net))/yr after potential credits")
                                 Text("−$\(Int(card.annualizedCreditTotal)) credits · \(netText)")
                                     .font(.app(.caption))
                                     .foregroundStyle(Theme.textSecondary)
@@ -463,7 +463,7 @@ struct CardDetailView: View {
                     HStack {
                         Text("Credit Limit")
                         Spacer()
-                        Text("$")
+                        Text(verbatim: "$")
                         TextField("0", text: $creditLimitText)
                             .keyboardType(.numberPad)
                             .multilineTextAlignment(.trailing)
@@ -473,7 +473,7 @@ struct CardDetailView: View {
                     HStack {
                         Text("Current Balance")
                         Spacer()
-                        Text("$")
+                        Text(verbatim: "$")
                         TextField("0", text: $currentBalanceText)
                             .keyboardType(.decimalPad)
                             .multilineTextAlignment(.trailing)
@@ -600,7 +600,7 @@ struct CardDetailView: View {
                         HStack {
                             Text("Selected category reward")
                             Spacer()
-                            Text("\(Int(config.multiplier))\(config.isPercentage ? "%" : "x")")
+                            Text(verbatim: "\(Int(config.multiplier))\(config.isPercentage ? "%" : "x")")
                                 .foregroundStyle(Theme.success)
                         }
 
@@ -608,7 +608,7 @@ struct CardDetailView: View {
                             HStack {
                                 Text("Spending cap")
                                 Spacer()
-                                Text("$\(Int(cap))/\(config.capPeriod?.displayName ?? "")")
+                                Text(verbatim: "$\(Int(cap))/\(config.capPeriod?.displayName ?? "")")
                                     .foregroundStyle(Theme.textSecondary)
                             }
                         }

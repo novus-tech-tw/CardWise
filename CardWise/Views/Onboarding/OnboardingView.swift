@@ -9,32 +9,32 @@ struct OnboardingView: View {
             TabView(selection: $currentPage) {
                 OnboardingPage(
                     imageName: "creditcard.fill",
-                    title: "Welcome to \(Brand.displayName)",
-                    description: "Never miss out on credit card rewards again. We'll tell you which card to use for every purchase.",
+                    title: String(localized: "Welcome to \(Brand.displayName)"),
+                    description: String(localized: "Never miss out on credit card rewards again. We'll tell you which card to use for every purchase."),
                     page: 0
                 )
                 .tag(0)
 
                 OnboardingPage(
                     imageName: "sparkles",
-                    title: "Smart Recommendations",
-                    description: "Just tell us what you're buying - we'll instantly show you the best card to maximize your rewards.",
+                    title: String(localized: "Smart Recommendations"),
+                    description: String(localized: "Just tell us what you're buying - we'll instantly show you the best card to maximize your rewards."),
                     page: 1
                 )
                 .tag(1)
 
                 OnboardingPage(
                     imageName: "arrow.triangle.2.circlepath",
-                    title: "Track Rotating Categories",
-                    description: "We'll remind you when quarterly bonus categories change and help you activate them on time.",
+                    title: String(localized: "Track Rotating Categories"),
+                    description: String(localized: "We'll remind you when quarterly bonus categories change and help you activate them on time."),
                     page: 2
                 )
                 .tag(2)
 
                 OnboardingPage(
                     imageName: "chart.pie.fill",
-                    title: "Spending Insights",
-                    description: "Track your spending, see rewards earned, and discover opportunities you might have missed.",
+                    title: String(localized: "Spending Insights"),
+                    description: String(localized: "Track your spending, see rewards earned, and discover opportunities you might have missed."),
                     page: 3
                 )
                 .tag(3)

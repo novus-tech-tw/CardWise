@@ -15,13 +15,13 @@ enum ShoppingActivityController {
         var errorDescription: String? {
             switch self {
             case .disabled:
-                return "Live Activities are turned off for CardWise. Turn them on in Settings › CardWise."
+                return String(localized: "Live Activities are turned off for CardWise. Turn them on in Settings › CardWise.")
             case .noRecommendation:
-                return "Add a card to your wallet and enter an amount greater than zero first."
+                return String(localized: "Add a card to your wallet and enter an amount greater than zero first.")
             case .superseded:
-                return "A newer shopping-mode request replaced this one."
+                return String(localized: "A newer shopping-mode request replaced this one.")
             case .systemRefused(let reason):
-                return "iOS could not start shopping mode: \(reason)"
+                return String(localized: "iOS could not start shopping mode: \(reason)")
             }
         }
     }
@@ -49,12 +49,12 @@ enum ShoppingActivityController {
         guard let best = recommendations.first else { return nil }
         var note: String?
         if best.needsActivation {
-            note = "Confirm quarterly activation with the issuer"
+            note = String(localized: "Confirm quarterly activation with the issuer")
         } else if best.isNearSpendingCap, let remaining = best.spendingCapRemaining {
-            note = "Bonus cap: \(remaining.formatted(.currency(code: "USD"))) left"
+            note = String(localized: "Bonus cap: \(remaining.formatted(.currency(code: "USD"))) left")
         } else if recommendations.count > 1 {
             let next = recommendations[1]
-            note = "Next: \(next.userCard.nickname ?? next.card.name) · \(next.displayReward)"
+            note = String(localized: "Next: \(next.userCard.nickname ?? next.card.name) · \(next.displayReward)", comment: "Next-best card name and its reward rate")
         }
         return .init(cardName: best.userCard.nickname ?? best.card.name, cardColor: best.card.imageColor,
                      rewardRate: best.displayReward, estimatedReward: best.formattedEstimatedReward, note: note)
@@ -134,7 +134,7 @@ enum ShoppingActivityController {
         let content = ActivityContent(state: currentState, staleDate: now.addingTimeInterval(lifetime))
         if let existing {
             guard existing.activityState == .active || existing.activityState == .stale else {
-                throw StartError.systemRefused("The activity was dismissed while shopping mode was starting.")
+                throw StartError.systemRefused(String(localized: "The activity was dismissed while shopping mode was starting."))
             }
             await existing.update(content)
             guard generation == ShoppingActivityRequest.generation else { throw StartError.superseded }

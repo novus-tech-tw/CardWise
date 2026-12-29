@@ -31,7 +31,8 @@ enum UpcomingActions {
                 let reset = CreditPeriod.nextReset(for: now, cadence: credit.cadence, calendar: calendar)
                 if remaining > 0, reset <= horizon {
                     result.append(UpcomingAction(id: "credit|\(wallet.id)|\(credit.id)", walletID: wallet.id, cardName: name,
-                                                 title: "Use \(credit.description)", detail: "\(remaining.formatted(.currency(code: "USD"))) remaining · resets",
+                                                 title: String(localized: "Use \(credit.description)", comment: "Action title: use a statement credit, e.g. Use $10 monthly dining credit"),
+                                                 detail: String(localized: "\(remaining.formatted(.currency(code: "USD"))) remaining · resets", comment: "A date is appended after this text"),
                                                  deadline: reset, kind: .credit(credit.id)))
                 }
             }
@@ -39,18 +40,20 @@ enum UpcomingActions {
                !wallet.hasActivatedRotating(quarter: rotating.quarter, year: rotating.year),
                let end = calendar.dateInterval(of: .quarter, for: now)?.end {
                 result.append(UpcomingAction(id: "activation|\(wallet.id)", walletID: wallet.id, cardName: name,
-                                             title: "Confirm quarterly activation", detail: "Q\(rotating.quarter) bonus · quarter ends",
+                                             title: String(localized: "Confirm quarterly activation"), detail: String(localized: "Q\(rotating.quarter) bonus · quarter ends", comment: "A date is appended after this text"),
                                              deadline: end, kind: .activation))
             }
             if let progress = RecommendationEngine.shared.signUpBonusProgress(card: card, userCard: wallet, spendings: spendings, asOf: now),
                progress.isInProgress, let deadline = progress.deadline, deadline <= horizon {
                 result.append(UpcomingAction(id: "signup|\(wallet.id)", walletID: wallet.id, cardName: name,
-                                             title: "Finish your sign-up spending goal", detail: "\(progress.amountRemaining.formatted(.currency(code: "USD"))) to go · due",
+                                             title: String(localized: "Finish your sign-up spending goal"), detail: String(localized: "\(progress.amountRemaining.formatted(.currency(code: "USD"))) to go · due", comment: "A date is appended after this text"),
                                              deadline: deadline, kind: .signup))
             }
             for offer in wallet.merchantOffers ?? [] where offer.isValid && offer.isArchived != true && offer.redeemedAt == nil && offer.expiresAt > now && offer.expiresAt <= horizon {
                 result.append(UpcomingAction(id: "offer|\(wallet.id)|\(offer.id)", walletID: wallet.id, cardName: name,
-                                             title: offer.merchant, detail: "\(offer.isActivated ? "Activation confirmed by you" : "Check issuer activation") · expires",
+                                             title: offer.merchant, detail: offer.isActivated
+                                                 ? String(localized: "Activation confirmed by you · expires", comment: "A date is appended after this text")
+                                                 : String(localized: "Check issuer activation · expires", comment: "A date is appended after this text"),
                                              deadline: offer.expiresAt, kind: .offer(offer.id)))
             }
         }

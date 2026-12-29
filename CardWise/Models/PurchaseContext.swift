@@ -44,9 +44,9 @@ enum WidgetContextSource: String, Codable, CaseIterable, Identifiable {
     var id: String { rawValue }
     var title: String {
         switch self {
-        case .configured: return "Custom purchase"
-        case .recent: return "Last checked purchase"
-        case .favorite: return "Favorite merchant or category"
+        case .configured: return String(localized: "Custom purchase")
+        case .recent: return String(localized: "Last checked purchase")
+        case .favorite: return String(localized: "Favorite merchant or category")
         }
     }
 }

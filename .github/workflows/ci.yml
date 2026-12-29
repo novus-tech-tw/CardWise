@@ -45,6 +45,11 @@ jobs:
             -destination "platform=iOS Simulator,name=${sim:-iPhone 17}" \
             CODE_SIGNING_ALLOWED=NO
 
+      # The build above leaves the strings the compiler extracted in DerivedData; fail
+      # when one is missing from a String Catalog or lacks any of the 14 languages.
+      - name: Check localizations against the build
+        run: python3 Scripts/localization.py check --stringsdata ~/Library/Developer/Xcode/DerivedData
+
   python-tests:
     name: python-tests (cards pipeline)
     runs-on: ubuntu-latest

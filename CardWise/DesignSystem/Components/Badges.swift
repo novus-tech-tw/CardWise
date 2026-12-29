@@ -4,7 +4,7 @@ struct RankBadge: View {
     let rank: Int
     var isTop: Bool { rank == 1 }
     var body: some View {
-        Text("\(rank)")
+        Text(verbatim: "\(rank)")
             .font(.app(.headline, weight: .bold))
             .foregroundStyle(isTop ? .white : Theme.textPrimary)
             .frame(width: 32, height: 32)

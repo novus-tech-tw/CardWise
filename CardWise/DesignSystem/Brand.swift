@@ -2,5 +2,5 @@ import Foundation
 
 enum Brand {
     static let displayName = "CardWise"
-    static let tagline = "Find your best card."
+    static var tagline: String { String(localized: "Find your best card.") }
 }

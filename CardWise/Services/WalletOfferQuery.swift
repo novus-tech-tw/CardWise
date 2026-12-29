@@ -61,7 +61,7 @@ enum WalletOfferQuery {
         userCards.filter { walletID == nil || $0.id == walletID }.flatMap { wallet in
             (wallet.merchantOffers ?? []).compactMap { offer -> WalletOfferMatch? in
                 guard scope.includes(offer, at: now) else { return nil }
-                let name = wallet.nickname ?? catalog.first { $0.id == wallet.cardId }?.name ?? "Saved card"
+                let name = wallet.nickname ?? catalog.first { $0.id == wallet.cardId }?.name ?? String(localized: "Saved card")
                 return WalletOfferMatch(walletID: wallet.id, cardName: name, offer: offer, estimatedSavings: nil)
             }
         }.sorted {

@@ -23,9 +23,9 @@ struct ShoppingLiveActivity: Widget {
                 }
                 DynamicIslandExpandedRegion(.bottom) {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(context.state.cardName).font(.headline).lineLimit(1)
+                        Text(context.state.cardName).font(.headline).lineLimit(1).minimumScaleFactor(0.8)
                         if let note = context.state.note {
-                            Text(note).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
+                            Text(note).font(.caption2).foregroundStyle(.secondary).lineLimit(2).minimumScaleFactor(0.85)
                         }
                         Button(intent: EndShoppingModeIntent()) {
                             Label("Done", systemImage: "xmark.circle")
@@ -63,17 +63,17 @@ struct ShoppingLockScreenView: View {
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(attributes.title).font(.caption).foregroundStyle(.secondary).lineLimit(1)
-                Text(state.cardName).font(.headline).lineLimit(1)
+                Text(state.cardName).font(.headline).lineLimit(2).minimumScaleFactor(0.85)
                 if isStale {
                     Text("Open CardWise to refresh").font(.caption2).foregroundStyle(.secondary)
                 } else if let note = state.note {
-                    Text(note).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
+                    Text(note).font(.caption2).foregroundStyle(.secondary).lineLimit(2).minimumScaleFactor(0.85)
                 }
             }
             Spacer(minLength: 4)
             VStack(alignment: .trailing, spacing: 2) {
                 Text(state.rewardRate).font(.title2.bold())
-                Text("≈ \(state.estimatedReward)").font(.caption2).foregroundStyle(.secondary)
+                Text(verbatim: "≈ \(state.estimatedReward)").font(.caption2).foregroundStyle(.secondary)
             }
             Button(intent: EndShoppingModeIntent()) {
                 Image(systemName: "xmark.circle.fill").font(.title3)

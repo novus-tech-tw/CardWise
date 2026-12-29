@@ -51,15 +51,16 @@ enum ShortcutRecommendation {
     }
 
     static func message(category: SpendingCategory, amount: Double, snapshot: Snapshot, now: Date = Date()) -> String {
-        guard amount.isFinite, amount > 0 else { return "Enter a purchase amount greater than zero." }
+        guard amount.isFinite, amount > 0 else { return String(localized: "Enter a purchase amount greater than zero.") }
         guard let best = RecommendationEngine.shared.getRecommendations(
             for: category, amount: amount, userCards: snapshot.userCards, allCards: snapshot.catalog,
             spendings: snapshot.spendings, settings: snapshot.settings, asOf: now
-        ).first else { return "Add a card to your CardWise wallet first." }
+        ).first else { return String(localized: "Add a card to your CardWise wallet first.") }
         let name = best.userCard.nickname ?? best.card.name
-        return "\(name): estimated \(best.estimatedReward.formatted(.currency(code: "USD"))) " +
-            "on \(amount.formatted(.currency(code: "USD"))) for \(category.displayName). \(best.reason). " +
-            "\(snapshot.settings.ranking.explanation) Uses your recorded spending; issuer coding and redemption values can differ."
+        let summary = String(localized: "\(name): estimated \(best.estimatedReward.formatted(.currency(code: "USD"))) on \(amount.formatted(.currency(code: "USD"))) for \(category.displayName).",
+                             comment: "Siri answer: card name, estimated reward, purchase amount, category")
+        return "\(summary) \(best.reason). \(snapshot.settings.ranking.explanation) " +
+            String(localized: "Uses your recorded spending; issuer coding and redemption values can differ.")
     }
 
     @MainActor

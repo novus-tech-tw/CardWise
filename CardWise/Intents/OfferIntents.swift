@@ -12,7 +12,7 @@ struct SavedWalletCardEntity: AppEntity {
 
     init(wallet: UserCard, catalog: [CreditCard]) {
         id = wallet.id
-        name = wallet.nickname ?? catalog.first { $0.id == wallet.cardId }?.name ?? "Saved card"
+        name = wallet.nickname ?? catalog.first { $0.id == wallet.cardId }?.name ?? String(localized: "Saved card")
     }
 }
 
@@ -97,7 +97,7 @@ struct SavedMerchantOffersIntent: AppIntent {
     @MainActor
     func perform() async throws -> some IntentResult & ReturnsValue<[MerchantOfferEntity]> & ProvidesDialog {
         let matches = MerchantOfferEntityQuery.savedMatches(merchant: merchant, walletID: card?.id)
-        let message = "\(matches.count) current saved offers. Eligibility and savings use your records and issuer terms."
+        let message = String(localized: "\(matches.count) current saved offers. Eligibility and savings use your records and issuer terms.")
         return .result(value: matches.map(MerchantOfferEntity.init), dialog: IntentDialog(stringLiteral: message))
     }
 }
@@ -114,7 +114,9 @@ struct BestSavedMerchantOfferIntent: AppIntent {
 
     enum OfferError: LocalizedError {
         case noEligibleOffer
-        var errorDescription: String? { "No eligible saved offer for this purchase. Check the merchant, minimum spend, expiry and activation confirmation in CardWise." }
+        var errorDescription: String? {
+            String(localized: "No eligible saved offer for this purchase. Check the merchant, minimum spend, expiry and activation confirmation in CardWise.")
+        }
     }
 
     @MainActor
@@ -126,7 +128,7 @@ struct BestSavedMerchantOfferIntent: AppIntent {
         }
         let value = MerchantOfferEntity(match: best)
         let savings = (best.estimatedSavings ?? 0).formatted(.currency(code: "USD"))
-        let message = "\(value.title) on \(value.cardName): \(savings) estimated offer savings. Confirm issuer eligibility."
+        let message = String(localized: "\(value.title) on \(value.cardName): \(savings) estimated offer savings. Confirm issuer eligibility.", comment: "Offer title, card name, savings amount")
         return .result(value: value, dialog: IntentDialog(stringLiteral: message))
     }
 }

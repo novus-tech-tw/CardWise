@@ -8,7 +8,7 @@ enum WalletWidgetContent {
         let categories = categoryRows(snapshot: snapshot, favorites: favorites, purchase: purchase, now: now)
         let offers = WalletOfferQuery.matches(userCards: userCards, catalog: catalog, amount: purchase.amount, now: now).map { match in
             WalletWidgetRow(id: match.id, title: match.offer.merchant, subtitle: "\(match.cardName) · \(match.offer.title)",
-                            value: "Through \(match.offer.expiresAt.addingTimeInterval(-1).formatted(date: .abbreviated, time: .omitted))",
+                            value: String(localized: "Through \(match.offer.expiresAt.addingTimeInterval(-1).formatted(date: .abbreviated, time: .omitted))", comment: "Offer valid through this date"),
                             url: match.destination.url)
         }
         let deadlines = UpcomingActions.items(userCards: userCards, catalog: catalog, usages: usages,
@@ -21,15 +21,17 @@ enum WalletWidgetContent {
             total + (catalog.first { $0.id == wallet.cardId }?.annualFee ?? 0)
         }
         let summary = [
-            WalletWidgetRow(id: "cards", title: "Saved cards", subtitle: "Your wallet", value: "\(userCards.count)", url: URL(string: "cardwise://cards")),
-            WalletWidgetRow(id: "fees", title: "Annual fees", subtitle: "Current catalog rates", value: annualFees.formatted(.currency(code: "USD")), url: URL(string: "cardwise://cards"))
+            WalletWidgetRow(id: "cards", title: String(localized: "Saved cards"), subtitle: String(localized: "Your wallet"),
+                            value: "\(userCards.count)", url: URL(string: "cardwise://cards")),
+            WalletWidgetRow(id: "fees", title: String(localized: "Annual fees"), subtitle: String(localized: "Current catalog rates"),
+                            value: annualFees.formatted(.currency(code: "USD")), url: URL(string: "cardwise://cards"))
         ]
         return [
-            WalletWidgetSection(kind: .categories, title: "Best Cards by Category", emptyMessage: "Add cards in CardWise to compare rewards.", rows: categories),
-            WalletWidgetSection(kind: .offers, title: "Saved Offers", emptyMessage: "No current saved offers. Enter offers from your issuer in CardWise.", rows: offers),
-            WalletWidgetSection(kind: .deadlines, title: "Coming Up", emptyMessage: "No upcoming card actions.", rows: deadlines),
-            WalletWidgetSection(kind: .credits, title: "Unused Credits", emptyMessage: "No unused statement credits this period.", rows: credits),
-            WalletWidgetSection(kind: .summary, title: "Wallet Summary", emptyMessage: "Add cards in CardWise.", rows: summary)
+            WalletWidgetSection(kind: .categories, title: String(localized: "Best Cards by Category"), emptyMessage: String(localized: "Add cards in CardWise to compare rewards."), rows: categories),
+            WalletWidgetSection(kind: .offers, title: String(localized: "Saved Offers"), emptyMessage: String(localized: "No current saved offers. Enter offers from your issuer in CardWise."), rows: offers),
+            WalletWidgetSection(kind: .deadlines, title: String(localized: "Coming Up"), emptyMessage: String(localized: "No upcoming card actions."), rows: deadlines),
+            WalletWidgetSection(kind: .credits, title: String(localized: "Unused Credits"), emptyMessage: String(localized: "No unused statement credits this period."), rows: credits),
+            WalletWidgetSection(kind: .summary, title: String(localized: "Wallet Summary"), emptyMessage: String(localized: "Add cards in CardWise."), rows: summary)
         ]
     }
 
@@ -51,7 +53,7 @@ enum WalletWidgetContent {
                                URLQueryItem(name: "amount", value: String(purchase.amount))]
             return WalletWidgetRow(id: category.rawValue, title: category.displayName,
                                    subtitle: best.userCard.nickname ?? best.card.name,
-                                   value: "\(best.formattedEstimatedReward) est. on \(purchase.amount.formatted(.currency(code: "USD")))",
+                                   value: String(localized: "\(best.formattedEstimatedReward) est. on \(purchase.amount.formatted(.currency(code: "USD")))", comment: "Estimated reward on a purchase amount, e.g. $2.00 est. on $50.00"),
                                    url: link.url)
         }
     }
@@ -59,8 +61,8 @@ enum WalletWidgetContent {
     private static func creditRows(userCards: [UserCard], catalog: [CreditCard], usages: [CreditUsage], now: Date) -> [WalletWidgetRow] {
         CardViewModel.unusedCredits(userCards: userCards, catalog: catalog, usages: usages, asOf: now).map { item in
             WalletWidgetRow(id: item.id, title: item.credit.description,
-                            subtitle: "\(item.cardName) · resets \(item.resetDate.formatted(date: .abbreviated, time: .omitted))",
-                            value: "\(item.remaining.formatted(.currency(code: "USD"))) left", url: URL(string: "cardwise://credits"))
+                            subtitle: String(localized: "\(item.cardName) · resets \(item.resetDate.formatted(date: .abbreviated, time: .omitted))"),
+                            value: String(localized: "\(item.remaining.formatted(.currency(code: "USD"))) left"), url: URL(string: "cardwise://credits"))
         }
     }
 }

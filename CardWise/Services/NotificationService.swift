@@ -51,11 +51,11 @@ class NotificationService {
         let content = UNMutableNotificationContent()
 
         if percentage >= 100 {
-            content.title = "Spending Cap Reached!"
-            content.body = "\(cardName) \(category): You've reached your $\(Int(cap)) cap. Rewards now at base rate."
+            content.title = String(localized: "Spending Cap Reached!")
+            content.body = String(localized: "\(cardName) \(category): You've reached your $\(Int(cap)) cap. Rewards now at base rate.", comment: "Notification body: card name, category, cap in dollars")
         } else {
-            content.title = "Approaching Spending Cap"
-            content.body = "\(cardName) \(category): \(Int(percentage))% of $\(Int(cap)) cap used."
+            content.title = String(localized: "Approaching Spending Cap")
+            content.body = String(localized: "\(cardName) \(category): \(Int(percentage))% of $\(Int(cap)) cap used.", comment: "Notification body: card name, category, percent used, cap in dollars")
         }
 
         content.sound = .default
@@ -111,8 +111,8 @@ class NotificationService {
 
             for (index, components) in Self.quarterReminderDateComponents().enumerated() {
                 let content = UNMutableNotificationContent()
-                content.title = "New Rotating Categories"
-                content.body = "Q\(index + 1) just started — activate your cards' rotating bonus categories to earn the full rate."
+                content.title = String(localized: "New Rotating Categories")
+                content.body = String(localized: "Q\(index + 1) just started — activate your cards' rotating bonus categories to earn the full rate.", comment: "Q1–Q4 is the calendar quarter")
                 content.sound = .default
 
                 let trigger = UNCalendarNotificationTrigger(dateMatching: components, repeats: true)

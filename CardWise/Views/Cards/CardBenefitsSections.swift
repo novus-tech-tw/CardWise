@@ -8,6 +8,14 @@ struct CreditUsageEditor: View {
     @FocusState private var isFocused: Bool
 
     private var periodKey: String { CreditPeriod.key(for: Date(), cadence: credit.cadence) }
+    private var usedLabel: String {
+        switch credit.cadence {
+        case .monthly: return String(localized: "Used this month")
+        case .quarterly: return String(localized: "Used this quarter")
+        case .semiannual: return String(localized: "Used this 6 months")
+        case .annual: return String(localized: "Used this year")
+        }
+    }
     private var used: Double { cardViewModel.usedAmount(cardID: card.id, creditID: credit.id, periodKey: periodKey) }
 
     var body: some View {
@@ -19,9 +27,9 @@ struct CreditUsageEditor: View {
                     .foregroundStyle(Theme.success)
             }
             HStack {
-                Text("Used this \(credit.cadence.displayName)")
+                Text(usedLabel)
                 Spacer()
-                Text("$")
+                Text(verbatim: "$")
                 TextField("0", text: $draft)
                     .keyboardType(.decimalPad)
                     .focused($isFocused)

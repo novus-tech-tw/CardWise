@@ -122,7 +122,7 @@ final class NearbyPlacesSearcher: NSObject, ObservableObject, CLLocationManagerD
     nonisolated func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
         let message = (error as? CLError)?.code == .denied ? nil : error.localizedDescription
         Task { @MainActor in
-            self.state = message.map { .failed("Could not get your location: \($0)") } ?? .denied
+            self.state = message.map { .failed(String(localized: "Could not get your location: \($0)")) } ?? .denied
         }
     }
 
@@ -135,7 +135,7 @@ final class NearbyPlacesSearcher: NSObject, ObservableObject, CLLocationManagerD
             state = .loaded(Self.places(from: response.mapItems, origin: location))
         } catch {
             let code = (error as? MKError)?.code
-            state = code == .placemarkNotFound ? .loaded([]) : .failed("Nearby search failed: \(error.localizedDescription)")
+            state = code == .placemarkNotFound ? .loaded([]) : .failed(String(localized: "Nearby search failed: \(error.localizedDescription)"))
         }
     }
 

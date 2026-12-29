@@ -1,0 +1,276 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "NSCameraUsageDescription" : {
+      "comment" : "Permission prompt text",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يستخدم CardWise الكاميرا لمسح الإيصالات وإدخال المعاملات بسرعة."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "CardWise uses the camera to scan receipts for quick transaction entry."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CardWise usa la cámara para escanear recibos y registrar transacciones rápidamente."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CardWise menggunakan kamera untuk memindai struk agar transaksi dapat dicatat dengan cepat."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CardWiseは、レシートをスキャンして取引をすばやく入力するためにカメラを使用します。"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CardWise транзакцияны жылдам енгізу мақсатында түбіртектерді сканерлеу үшін камераны пайдаланады."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CardWise는 영수증을 스캔하여 거래를 빠르게 입력할 수 있도록 카메라를 사용합니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CardWise menggunakan kamera untuk mengimbas resit supaya transaksi dapat dimasukkan dengan cepat."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CardWise использует камеру, чтобы сканировать чеки и быстро вносить операции."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CardWise ใช้กล้องเพื่อสแกนใบเสร็จ ช่วยให้บันทึกรายการได้รวดเร็ว"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CardWise tranzaksiyalarni tez kiritish maqsadida cheklarni skanerlash uchun kameradan foydalanadi."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CardWise dùng camera để quét hóa đơn, giúp nhập giao dịch nhanh hơn."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CardWise 使用相机扫描小票，以便快速录入交易。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CardWise 會使用相機掃描收據，方便你快速輸入交易。"
+          }
+        }
+      }
+    },
+    "NSLocationWhenInUseUsageDescription" : {
+      "comment" : "Permission prompt text",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يستخدم CardWise موقعك فقط أثناء عرضك شاشة «بالجوار»، للعثور على المتاجر من حولك واقتراح أفضل بطاقة. لا يتم حفظ موقعك أو إرساله إلى المطور أبدًا."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "CardWise uses your location only while you view Nearby, to find stores around you and suggest the best card. Your location is never saved or sent to the developer."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CardWise usa tu ubicación solo mientras ves Cerca, para encontrar tiendas a tu alrededor y sugerirte la mejor tarjeta. Tu ubicación nunca se guarda ni se envía al desarrollador."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CardWise menggunakan lokasi Anda hanya saat Anda melihat Terdekat, untuk mencari toko di sekitar Anda dan menyarankan kartu terbaik. Lokasi Anda tidak pernah disimpan atau dikirim ke pengembang."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CardWiseは、「周辺」の表示中にのみ、近くの店舗を探して最適なカードを提案するために位置情報を使用します。位置情報が保存されたり、デベロッパに送信されたりすることはありません。"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CardWise орналасқан жеріңізді тек «Жақын маңда» бөлімін қарап отырғанда, айналаңыздағы дүкендерді тауып, ең тиімді картаны ұсыну үшін пайдаланады. Орналасқан жеріңіз ешқашан сақталмайды және әзірлеушіге жіберілмейді."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CardWise는 ‘주변’을 보는 동안에만 근처 매장을 찾고 최적의 카드를 추천하기 위해 위치를 사용합니다. 위치는 저장되거나 개발자에게 전송되지 않습니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CardWise menggunakan lokasi anda hanya semasa anda melihat Berdekatan, untuk mencari kedai di sekitar anda dan mencadangkan kad terbaik. Lokasi anda tidak sekali-kali disimpan atau dihantar kepada pembangun."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CardWise использует вашу геопозицию, только пока вы находитесь на экране «Рядом», чтобы находить магазины вокруг вас и подсказывать лучшую карту. Геопозиция не сохраняется и не передаётся разработчику."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CardWise ใช้ตำแหน่งที่ตั้งของคุณเฉพาะขณะที่คุณดูหน้า “ใกล้เคียง” เพื่อค้นหาร้านค้ารอบตัวคุณและแนะนำบัตรที่ดีที่สุด โดยจะไม่บันทึกหรือส่งตำแหน่งที่ตั้งของคุณให้ผู้พัฒนา"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CardWise joylashuvingizdan faqat “Yaqin-atrof” boʻlimini koʻrayotganingizda, atrofingizdagi doʻkonlarni topish va eng yaxshi kartani tavsiya qilish uchun foydalanadi. Joylashuvingiz hech qachon saqlanmaydi va ishlab chiquvchiga yuborilmaydi."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CardWise chỉ dùng vị trí của bạn khi bạn xem Lân cận, để tìm cửa hàng quanh bạn và gợi ý thẻ tốt nhất. Vị trí của bạn không bao giờ được lưu hay gửi cho nhà phát triển."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CardWise 仅在你查看“附近”时使用你的位置，用于查找周边店铺并推荐最佳卡片。你的位置绝不会被保存或发送给开发者。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CardWise 只會在你查看「附近」時取用你的位置，以尋找周邊商店並建議最佳卡片。你的位置絕不會被儲存或傳送給開發者。"
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryUsageDescription" : {
+      "comment" : "Permission prompt text",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يصل CardWise إلى مكتبة الصور لاستيراد صور الإيصالات."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "CardWise accesses your photo library to import receipt images."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CardWise accede a tu fototeca para importar imágenes de recibos."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CardWise mengakses perpustakaan foto Anda untuk mengimpor gambar struk."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CardWiseは、レシートの画像を読み込むために写真ライブラリにアクセスします。"
+          }
+        },
+        "kk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CardWise түбіртек суреттерін импорттау үшін фотосуреттер жинағына қатынасады."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CardWise는 영수증 이미지를 가져오기 위해 사진 보관함에 접근합니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CardWise mengakses pustaka foto anda untuk mengimport imej resit."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CardWise обращается к медиатеке, чтобы импортировать изображения чеков."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CardWise เข้าถึงคลังรูปภาพของคุณเพื่อนำเข้ารูปใบเสร็จ"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CardWise chek rasmlarini yuklash uchun mediatekangizga kiradi."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CardWise truy cập thư viện ảnh của bạn để nhập ảnh hóa đơn."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CardWise 访问你的照片图库，以便导入小票图片。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CardWise 會取用你的照片圖庫，以匯入收據影像。"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
